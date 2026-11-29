@@ -2,15 +2,15 @@
   "name": "mata-jeli-android",
   "version": "1.0.0",
   "private": true,
-  "description": "Android wrapper project for the Mata Jeli web game",
+  "description": "Aplikasi Android game Mata Jeli",
   "scripts": {
-    "android:sync": "cap sync android"
+    "android:sync": "npx cap sync android"
   },
   "dependencies": {
-    "@capacitor/android": "^7.4.0",
-    "@capacitor/core": "^7.4.0"
+    "@capacitor/android": "7.4.0",
+    "@capacitor/core": "7.4.0"
   },
   "devDependencies": {
-    "@capacitor/cli": "^7.4.0"
+    "@capacitor/cli": "7.4.0"
   }
 }
