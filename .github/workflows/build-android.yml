@@ -25,16 +25,13 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Install TypeScript
-        run: npm install --save-dev typescript
-
-      - name: Verify TypeScript
-        run: npx tsc --version
-
-      - name: Setup Android
+      - name: Prepare web assets
         run: |
-          npm install @capacitor/android
-          npx cap add android
+          mkdir -p www
+          cp index.html www/index.html
+
+      - name: Add Android platform
+        run: npx cap add android
 
       - name: Sync Android
         run: npx cap sync android
