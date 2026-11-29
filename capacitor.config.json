@@ -1,5 +1,5 @@
 {
   "appId": "com.matajeli.game",
   "appName": "Mata Jeli",
-  "webDir": "www"
+  "webDir": "."
 }
