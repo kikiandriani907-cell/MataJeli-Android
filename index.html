@@ -1,0 +1,2748 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#311068" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>MATA JELI – Find 10 Differences</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-deep: #1b0c42;
+      --bg-mid: #341677;
+      --bg-bright: #4e22b3;
+      --gold-1: #ffe45e;
+      --gold-2: #ffb703;
+      --gold-shadow: #b86b00;
+      --blue-1: #4cc9f0;
+      --blue-2: #3a86ff;
+      --blue-shadow: #1d4ed8;
+      --purple-1: #b5179e;
+      --purple-2: #7209b7;
+      --purple-shadow: #480ca8;
+      --green-1: #52b788;
+      --green-2: #2d6a4f;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      background: radial-gradient(circle at 50% 15%, #5124b8 0%, #2a1066 55%, #160738 100%);
+      color: #ffffff;
+    }
+
+    .font-display {
+      font-family: 'Nunito', 'Fredoka', sans-serif;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+    }
+
+    /* Premium Play Store Glossy 3D Buttons */
+    .btn-game {
+      position: relative;
+      border: none;
+      border-radius: 20px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    .btn-game::before {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 8%;
+      right: 8%;
+      height: 38%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.05) 100%);
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .btn-game:active:not(:disabled) {
+      transform: translateY(4px) scale(0.97);
+    }
+
+    .btn-game:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      filter: grayscale(0.35);
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #ffe96b 0%, #ffb703 65%, #fb8500 100%);
+      color: #3d1d00;
+      box-shadow: 0 6px 0 #b35c00, 0 10px 22px rgba(255, 183, 3, 0.45), inset 0 2px 2px #fff7ae;
+      border: 2px solid #fff099;
+    }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #5ce1e6 0%, #2589ff 65%, #1664d9 100%);
+      color: #ffffff;
+      text-shadow: 0 2px 3px rgba(9, 32, 87, 0.65);
+      box-shadow: 0 6px 0 #10439c, 0 10px 20px rgba(37, 137, 255, 0.4), inset 0 2px 2px #aef6ff;
+      border: 2px solid #9beeff;
+    }
+
+    .btn-purple {
+      background: linear-gradient(180deg, #c77dff 0%, #7b2cbf 65%, #5a189a 100%);
+      color: #ffffff;
+      text-shadow: 0 2px 3px rgba(36, 0, 70, 0.7);
+      box-shadow: 0 6px 0 #3c096c, 0 10px 20px rgba(123, 44, 191, 0.42), inset 0 2px 2px #e0aaff;
+      border: 2px solid #d8a7ff;
+    }
+
+    .btn-green {
+      background: linear-gradient(180deg, #7ae582 0%, #2ec4b6 65%, #1b9aaa 100%);
+      color: #062c2b;
+      box-shadow: 0 6px 0 #0f6873, 0 10px 20px rgba(46, 196, 182, 0.4), inset 0 2px 2px #caffbf;
+      border: 2px solid #b5f8d3;
+    }
+
+    .btn-red {
+      background: linear-gradient(180deg, #ff758f 0%, #ff2a5f 65%, #c9184a 100%);
+      color: #ffffff;
+      text-shadow: 0 2px 3px rgba(89, 13, 34, 0.7);
+      box-shadow: 0 5px 0 #800f2f, 0 8px 18px rgba(255, 42, 95, 0.4);
+      border: 2px solid #ffb3c1;
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 4px 0 rgba(16, 6, 46, 0.55);
+    }
+
+    /* Glass & Card Surfaces */
+    .panel-card {
+      background: linear-gradient(180deg, rgba(67, 32, 148, 0.92) 0%, rgba(34, 14, 84, 0.96) 100%);
+      border: 2.5px solid rgba(186, 152, 255, 0.45);
+      box-shadow: 0 16px 40px rgba(10, 3, 32, 0.75), inset 0 2px 6px rgba(255, 255, 255, 0.22);
+      border-radius: 28px;
+    }
+
+    .puzzle-frame {
+      position: relative;
+      border-radius: 18px;
+      padding: 4px;
+      background: linear-gradient(135deg, #ffe45e 0%, #5ce1e6 50%, #c77dff 100%);
+      box-shadow: 0 10px 26px rgba(10, 3, 34, 0.65), 0 0 18px rgba(92, 225, 230, 0.25);
+      overflow: hidden;
+    }
+
+    .puzzle-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #1d1145;
+      cursor: crosshair;
+      touch-action: manipulation;
+    }
+
+    /* Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(4deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(255, 228, 94, 0.6)); }
+      50% { transform: scale(1.04); filter: drop-shadow(0 0 18px rgba(255, 228, 94, 0.95)); }
+    }
+
+    @keyframes timerDanger {
+      0%, 100% { transform: scale(1); background-color: #dc2626; box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+      50% { transform: scale(1.1); background-color: #ef4444; box-shadow: 0 0 16px 4px rgba(239, 68, 68, 0.9); }
+    }
+
+    @keyframes shakeWrong {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    @keyframes popModal {
+      0% { opacity: 0; transform: scale(0.82) translateY(16px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .animate-float { animation: floatSlow 4s ease-in-out infinite; }
+    .animate-pulse-glow { animation: pulseGlow 2.4s ease-in-out infinite; }
+    .animate-timer-danger { animation: timerDanger 0.75s infinite; }
+    .animate-shake { animation: shakeWrong 0.35s ease-in-out; }
+    .animate-pop { animation: popModal 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+    /* Custom Scrollbar for Level Select */
+    .custom-scroll::-webkit-scrollbar { width: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.06); border-radius: 10px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(255,228,94,0.45); border-radius: 10px; }
+
+    /* Toggle Switch */
+    .switch-track {
+      width: 56px;
+      height: 30px;
+      border-radius: 999px;
+      background: #2b165e;
+      border: 2px solid rgba(255,255,255,0.25);
+      position: relative;
+      transition: background 0.2s ease;
+      cursor: pointer;
+    }
+    .switch-track.active {
+      background: linear-gradient(90deg, #38b000, #70e000);
+      border-color: #ccff33;
+    }
+    .switch-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ffffff;
+      position: absolute;
+      top: 2px;
+      left: 3px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .switch-track.active .switch-thumb {
+      transform: translateX(25px);
+    }
+  </style>
+</head>
+<body>
+  <!-- Root App Container (Mobile Portrait Max-Width Centered on Desktop, Fullscreen on Mobile) -->
+  <div id="app" class="relative w-full h-full max-w-[540px] mx-auto flex flex-col overflow-hidden select-none">
+    
+    <!-- Ambient Floating Puzzle Background Shapes -->
+    <div id="bg-decor" class="pointer-events-none absolute inset-0 overflow-hidden z-0 opacity-35">
+      <div class="absolute -top-10 -left-10 w-44 h-44 rounded-full bg-purple-500 blur-3xl"></div>
+      <div class="absolute top-1/3 -right-12 w-52 h-52 rounded-full bg-blue-500 blur-3xl"></div>
+      <div class="absolute bottom-10 left-6 w-44 h-44 rounded-full bg-amber-400 blur-3xl"></div>
+      <!-- Decorative SVG Magnifier & Puzzle Pieces -->
+      <svg class="absolute top-14 right-6 w-12 h-12 text-yellow-300 animate-float" viewBox="0 0 64 64" fill="currentColor">
+        <path d="M26 8a18 18 0 1 0 11.2 32.1l11.3 11.3a4 4 0 0 0 5.7-5.7L42.9 34.4A18 18 0 0 0 26 8zm0 8a10 10 0 1 1 0 20 10 10 0 0 1 0-20z"/>
+      </svg>
+      <svg class="absolute bottom-28 left-5 w-14 h-14 text-cyan-300 animate-float" style="animation-delay:1.2s" viewBox="0 0 64 64" fill="currentColor">
+        <path d="M28 10a6 6 0 0 1 12 0v4h10a4 4 0 0 1 4 4v10h-4a6 6 0 0 0 0 12h4v10a4 4 0 0 1-4 4H40v-4a6 6 0 0 0-12 0v4H18a4 4 0 0 1-4-4V40h4a6 6 0 0 0 0-12h-4V18a4 4 0 0 1 4-4h10v-4z"/>
+      </svg>
+      <svg class="absolute top-1/2 left-4 w-9 h-9 text-pink-300 animate-float" style="animation-delay:2.1s" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+      </svg>
+    </div>
+
+    <!-- ==================== 1. MAIN MENU SCREEN ==================== -->
+    <section id="screen-menu" class="relative z-10 flex-1 flex flex-col justify-between p-4 pb-2 overflow-y-auto">
+      <!-- Top Stats Bar -->
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <!-- Coins Pill -->
+        <div class="flex items-center gap-2 bg-indigo-950/80 border-2 border-yellow-400/70 rounded-full px-3.5 py-1.5 shadow-lg">
+          <span class="w-6 h-6 rounded-full bg-gradient-to-b from-yellow-300 to-amber-500 border border-yellow-100 flex items-center justify-center text-amber-950 font-black text-xs shadow">Rp</span>
+          <span id="menu-coins" class="font-display text-yellow-300 text-base">0</span>
+        </div>
+
+        <!-- Highest Level & Progress Pill -->
+        <div class="flex items-center gap-2 bg-indigo-950/80 border-2 border-cyan-400/60 rounded-full px-3.5 py-1.5 shadow-lg">
+          <span class="text-cyan-300 text-xs font-extrabold uppercase">Level Tertinggi</span>
+          <span id="menu-highest" class="font-display text-white text-base bg-blue-600 px-2 py-0.2 rounded-full">1/20</span>
+        </div>
+
+        <!-- Settings Quick Icon -->
+        <button onclick="UI.openModal('modal-settings')" aria-label="Pengaturan" class="btn-game btn-glass w-11 h-11 rounded-2xl p-0 flex items-center justify-center">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Center Logo & Progress Card -->
+      <div class="flex flex-col items-center my-auto py-2">
+        <!-- Custom Brand Emblem SVG -->
+        <div class="animate-pulse-glow mb-2 flex flex-col items-center">
+          <svg class="w-40 h-32 drop-shadow-[0_10px_20px_rgba(0,0,0,0.5)]" viewBox="0 0 240 180">
+            <defs>
+              <linearGradient id="logoBadge" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#5ce1e6"/>
+                <stop offset="55%" stop-color="#3a86ff"/>
+                <stop offset="100%" stop-color="#7209b7"/>
+              </linearGradient>
+              <linearGradient id="goldRim" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fff3b0"/>
+                <stop offset="50%" stop-color="#ffb703"/>
+                <stop offset="100%" stop-color="#fb8500"/>
+              </linearGradient>
+            </defs>
+            <!-- Shield / Puzzle Badge -->
+            <rect x="28" y="18" width="184" height="128" rx="36" fill="url(#logoBadge)" stroke="url(#goldRim)" stroke-width="7"/>
+            <!-- Cute Expressive Eyes inside Badge -->
+            <ellipse cx="92" cy="76" rx="22" ry="26" fill="#ffffff" stroke="#1b0c42" stroke-width="4"/>
+            <circle cx="96" cy="76" r="11" fill="#1b0c42"/>
+            <circle cx="100" cy="71" r="4" fill="#ffffff"/>
+            
+            <ellipse cx="148" cy="76" rx="22" ry="26" fill="#ffffff" stroke="#1b0c42" stroke-width="4"/>
+            <circle cx="144" cy="76" r="11" fill="#1b0c42"/>
+            <circle cx="148" cy="71" r="4" fill="#ffffff"/>
+
+            <!-- Golden Magnifying Glass Rim over Right Eye -->
+            <circle cx="148" cy="76" r="33" fill="rgba(255,255,255,0.16)" stroke="url(#goldRim)" stroke-width="7"/>
+            <rect x="172" y="102" width="14" height="44" rx="7" transform="rotate(-42 172 102)" fill="url(#goldRim)" stroke="#5c2d00" stroke-width="3"/>
+            <!-- Sparkles -->
+            <path d="M52 38l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffe45e"/>
+            <path d="M188 34l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffe45e"/>
+            <!-- 10 Badge -->
+            <circle cx="52" cy="124" r="20" fill="#ff2a5f" stroke="#ffffff" stroke-width="3"/>
+            <text x="52" y="130" text-anchor="middle" fill="#ffffff" font-family="Nunito, sans-serif" font-weight="900" font-size="18">10</text>
+          </svg>
+
+          <h1 class="font-display text-4xl sm:text-5xl text-transparent bg-clip-text bg-gradient-to-b from-white via-yellow-200 to-amber-400 drop-shadow-[0_4px_0_#3b0d75] tracking-tight -mt-2">
+            MATA JELI
+          </h1>
+          <div class="mt-1 px-4 py-1 rounded-full bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 border border-white/40 shadow-md">
+            <span class="text-xs sm:text-sm font-extrabold tracking-widest text-yellow-200 uppercase">Cari 10 Perbedaan</span>
+          </div>
+        </div>
+
+        <!-- Overall Progress Bar Card -->
+        <div class="w-full max-w-xs bg-indigo-950/75 border border-purple-400/40 rounded-2xl p-3 mt-2 shadow-inner">
+          <div class="flex justify-between items-center text-xs font-bold mb-1.5">
+            <span class="text-purple-200">Progress Petualangan</span>
+            <span id="menu-progress-text" class="text-yellow-300">0 / 20 Level (0★)</span>
+          </div>
+          <div class="w-full h-3.5 bg-indigo-950 rounded-full overflow-hidden border border-white/15 p-0.5">
+            <div id="menu-progress-bar" class="h-full rounded-full bg-gradient-to-r from-cyan-400 via-blue-500 to-yellow-400 transition-all duration-500" style="width: 5%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- One-Handed Ergonomic Bottom Action Stack -->
+      <div class="w-full max-w-sm mx-auto flex flex-col gap-3 pb-2">
+        <button onclick="Game.playCurrentLevel()" class="btn-game btn-gold w-full py-4 text-xl sm:text-2xl shadow-xl">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <span>MAIN SEKARANG</span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-3">
+          <button onclick="UI.showScreen('screen-levels')" class="btn-game btn-blue py-3.5 text-base">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 0h6v6h-6v-6z"/></svg>
+            <span>LEVEL (20)</span>
+          </button>
+
+          <button onclick="AdManager.openRewardFlow('menu')" class="btn-game btn-purple py-3.5 text-base">
+            <span>🎁</span>
+            <span>REWARD</span>
+          </button>
+        </div>
+
+        <button onclick="UI.openModal('modal-settings')" class="btn-game btn-glass w-full py-2.5 text-sm">
+          <span>⚙️ PENGATURAN & INFO ADMOB</span>
+        </button>
+      </div>
+
+      <!-- Banner Ad Container (Menu) -->
+      <div id="banner-slot-menu" class="w-full mt-1"></div>
+    </section>
+
+    <!-- ==================== 2. LEVEL SELECTION SCREEN ==================== -->
+    <section id="screen-levels" class="hidden relative z-10 flex-1 flex flex-col p-3.5 pb-2 overflow-hidden">
+      <!-- Header -->
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <button onclick="UI.showScreen('screen-menu')" class="btn-game btn-blue px-3.5 py-2 text-sm rounded-xl">
+          ← MENU
+        </button>
+        <h2 class="font-display text-xl sm:text-2xl text-yellow-300 drop-shadow">PILIH LEVEL</h2>
+        <div class="flex items-center gap-1.5 bg-indigo-950/85 border border-yellow-400/60 rounded-full px-3 py-1">
+          <span class="text-yellow-400 text-xs font-black">🪙</span>
+          <span id="levels-coins" class="font-display text-yellow-300 text-sm">0</span>
+        </div>
+      </div>
+
+      <!-- 20 Level Grid -->
+      <div id="levels-grid" class="flex-1 grid grid-cols-2 sm:grid-cols-3 gap-2.5 overflow-y-auto custom-scroll pr-1 pb-2">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Banner Ad Container (Level Selection) -->
+      <div id="banner-slot-levels" class="w-full mt-2"></div>
+    </section>
+
+    <!-- ==================== 3. GAMEPLAY SCREEN ==================== -->
+    <section id="screen-game" class="hidden relative z-10 flex-1 flex flex-col justify-between p-2.5 sm:p-3 overflow-hidden">
+      <!-- Compact Top HUD -->
+      <div class="flex items-center justify-between gap-1.5 bg-indigo-950/80 backdrop-blur-md border border-white/20 rounded-2xl px-2.5 py-1.5 shadow-lg">
+        <!-- Pause Button -->
+        <button onclick="Game.pause()" aria-label="Jeda" class="btn-game btn-purple w-10 h-10 rounded-xl p-0 shrink-0">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z"/></svg>
+        </button>
+
+        <!-- Level Badge & Title -->
+        <div class="flex flex-col items-center min-w-0 flex-1 px-1">
+          <span id="hud-level-num" class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300 leading-none">LEVEL 1</span>
+          <span id="hud-level-title" class="font-display text-sm sm:text-base text-white truncate max-w-full leading-tight">Rumah dan Taman</span>
+        </div>
+
+        <!-- Timer Pill -->
+        <div id="hud-timer-box" class="flex items-center gap-1 bg-blue-900/90 border-2 border-cyan-300/70 rounded-xl px-2.5 py-1 shrink-0 transition-colors">
+          <span class="text-sm">⏱️</span>
+          <span id="hud-timer" class="font-display text-base sm:text-lg text-white tabular-nums">01:30</span>
+        </div>
+
+        <!-- Coin Counter -->
+        <div class="flex items-center gap-1 bg-amber-950/90 border border-yellow-400/70 rounded-xl px-2.5 py-1 shrink-0">
+          <span class="text-xs">🪙</span>
+          <span id="hud-coins" class="font-display text-sm text-yellow-300 tabular-nums">0</span>
+        </div>
+      </div>
+
+      <!-- Maximized Dual Puzzle Area (NO LABELS A/B!) -->
+      <div id="puzzle-arena" class="flex-1 my-2 flex flex-col sm:flex-row items-center justify-center gap-2 min-h-0 w-full">
+        <!-- Frame 1 -->
+        <div id="frame-0" class="puzzle-frame flex-1 w-full h-full flex items-center justify-center min-h-0">
+          <div class="puzzle-canvas-wrap" id="wrap-0">
+            <canvas id="canvas-0" class="w-full h-full block"></canvas>
+            <canvas id="fx-0" class="pointer-events-none absolute inset-0 w-full h-full"></canvas>
+          </div>
+             </div>
+      <!-- Frame 2 -->
+        <div id="frame-1" class="puzzle-frame flex-1 w-full h-full flex items-center justify-center min-h-0">
+          <div class="puzzle-canvas-wrap" id="wrap-1">
+            <canvas id="canvas-1" class="w-full h-full block"></canvas>
+            <canvas id="fx-1" class="pointer-events-none absolute inset-0 w-full h-full"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Bottom HUD -->
+      <div class="bg-indigo-950/85 backdrop-blur-md border border-white/20 rounded-2xl p-2 shadow-lg flex flex-col gap-1.5">
+        <!-- Progress 10 Differences + Score + Combo -->
+        <div class="flex items-center justify-between gap-2">
+          <!-- 10 Dots Progress -->
+          <div class="flex items-center gap-1 flex-1" id="hud-dots">
+            <!-- 10 indicator pills generated by JS -->
+          </div>
+          <span id="hud-found-count" class="font-display text-xs sm:text-sm text-yellow-300 ml-1 shrink-0">0/10</span>
+
+          <!-- Combo Badge -->
+          <div id="hud-combo-badge" class="hidden px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-pink-500 text-[11px] font-black text-white shadow">
+            COMBO x2
+          </div>
+
+           <!-- Score -->
+          <div class="bg-purple-900/90 border border-purple-400/50 rounded-lg px-2 py-0.5 text-xs font-extrabold text-cyan-200 shrink-0">
+            SKOR: <span id="hud-score" class="text-white">0</span>
+          </div>
+        </div>
+
+        <!-- Action Controls: Hint, Reward Ad, Quick Buy Time, Skip Level -->
+        <div class="grid grid-cols-4 gap-1.5">
+          <!-- Hint Button -->
+          <button onclick="Game.useHint()" id="btn-hint" class="btn-game btn-gold py-2 px-1.5 rounded-xl text-xs flex-col gap-0.5 leading-none">
+            <div class="flex items-center gap-1">
+              <span>💡</span>
+              <span>HINT</span>
+              <span id="hud-hints" class="bg-amber-950 text-yellow-300 px-1.5 py-0.5 rounded-full text-[10px]">3</span>
+            </div>
+            <span id="hud-hint-sub" class="text-[9px] font-bold opacity-80">Gratis</span>
+          </button>
+
+          <!-- Reward Ad Button -->
+          <button onclick="AdManager.openRewardFlow('gameplay')" class="btn-game btn-purple py-2 px-1.5 rounded-xl text-xs flex-col gap-0.5 leading-none">
+            <div class="flex items-center gap-1">
+              <span>🎁</span>
+              <span>IKLAN</span>
+            </div>
+            <span class="text-[9px] font-bold text-yellow-200">+Hadiah</span>
+          </button>
+
+           <!-- Buy +20s Time with Coins -->
+          <button onclick="Game.buyExtraTime()" class="btn-game btn-blue py-2 px-1.5 rounded-xl text-xs flex-col gap-0.5 leading-none">
+            <div class="flex items-center gap-1">
+              <span>⏳</span>
+              <span>+20d</span>
+            </div>
+            <span class="text-[9px] font-bold text-yellow-200">60 🪙</span>
+          </button>
+
+          <!-- Skip Level Button -->
+          <button onclick="Game.promptSkipLevel()" class="btn-game btn-glass py-2 px-1.5 rounded-xl text-xs flex-col gap-0.5 leading-none">
+            <div class="flex items-center gap-1">
+              <span>⏭️</span>
+              <span>LOMPAT</span>
+            </div>
+            <span class="text-[9px] font-bold text-cyan-200">Level</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODALS & POPUPS ==================== -->
+    <div id="modal-backdrop" class="hidden fixed inset-0 z-50 bg-indigo-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+
+      <!-- PAUSE MODAL -->
+      <div id="modal-pause" class="hidden panel-card w-full max-w-sm p-6 text-center animate-pop">
+        <div class="w-16 h-16 mx-auto -mt-12 mb-2 rounded-2xl bg-gradient-to-b from-purple-400 to-indigo-700 border-4 border-yellow-300 flex items-center justify-center text-3xl shadow-lg">
+          ⏸️
+        </div>
+        <h3 class="font-display text-2xl text-yellow-300 mb-1">PERMAINAN DIJEDA</h3>
+        <p id="pause-level-info" class="text-sm text-purple-200 mb-5">Level 1 • Ditemukan 0/10</p>
+
+        <div class="flex flex-col gap-3">
+          <button onclick="Game.resume()" class="btn-game btn-green w-full py-3.5 text-lg">▶ LANJUTKAN</button>
+          <button onclick="Game.restartLevel()" class="btn-game btn-blue w-full py-3 text-base">🔄 ULANGI LEVEL</button>
+          <button onclick="Game.promptSkipLevel()" class="btn-game btn-purple w-full py-3 text-base">⏭️ LOMPAT LEVEL</button>
+          <button onclick="UI.openModal('modal-settings', true)" class="btn-game btn-glass w-full py-2.5 text-sm">⚙️ PENGATURAN</button>
+          <button onclick="Game.quitToMenu()" class="btn-game btn-red w-full py-2.5 text-sm">🏠 MENU UTAMA</button>
+        </div>
+      </div>
+
+      <!-- SKIP LEVEL CONFIRMATION MODAL -->
+      <div id="modal-skip" class="hidden panel-card w-full max-w-sm p-6 text-center animate-pop">
+        <div class="text-4xl mb-2">⏭️</div>
+        <h3 class="font-display text-2xl text-yellow-300 mb-2">LOMPATI LEVEL INI?</h3>
+        <p class="text-sm text-purple-100 leading-relaxed mb-5">
+          Level ini akan ditandai sebagai <span class="text-amber-300 font-bold">DILEWATI (0 Bintang)</span> dan level berikutnya akan langsung terbuka. Kamu tetap bisa memainkannya ulang kapan saja!
+        </p>
+        <div class="grid grid-cols-2 gap-3">
+          <button onclick="Game.cancelSkipLevel()" class="btn-game btn-glass py-3 text-base">BATAL</button>
+          <button onclick="Game.confirmSkipLevel()" class="btn-game btn-gold py-3 text-base">LOMPAT</button>
+        </div>
+      </div>
+
+      <!-- VICTORY MODAL -->
+      <div id="modal-victory" class="hidden panel-card w-full max-w-sm p-6 text-center animate-pop relative overflow-hidden">
+        <div class="text-xs font-extrabold uppercase tracking-widest text-cyan-300 mb-1">LUAR BIASA!</div>
+        <h3 class="font-display text-3xl text-transparent bg-clip-text bg-gradient-to-b from-white to-yellow-300 mb-3">
+          LEVEL SELESAI!
+        </h3>
+
+        <!-- Animated 3 Stars -->
+        <div id="victory-stars" class="flex justify-center items-center gap-3 my-3">
+          <span class="text-5xl transition-transform duration-500">⭐</span>
+          <span class="text-6xl -mt-3 transition-transform duration-500">⭐</span>
+          <span class="text-5xl transition-transform duration-500">⭐</span>
+        </div>
+
+        <!-- Summary Box -->
+        <div class="bg-indigo-950/80 border border-purple-400/40 rounded-2xl p-3.5 mb-4 space-y-1.5 text-sm">
+          <div class="flex justify-between">
+            <span class="text-purple-200">Skor Akhir:</span>
+            <span id="vic-score" class="font-display text-white">1250</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-purple-200">Waktu Tersisa:</span>
+            <span id="vic-time" class="font-display text-cyan-300">45 detik</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-purple-200">Combo Tertinggi:</span>
+            <span id="vic-combo" class="font-display text-pink-300">x4</span>
+          </div>
+          <div class="border-t border-white/15 pt-1.5 flex justify-between items-center">
+            <span class="text-yellow-200 font-bold">Bonus Koin:</span>
+            <span id="vic-coins" class="font-display text-lg text-yellow-300">+80 🪙</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2.5">
+          <button id="btn-next-level" onclick="Game.nextLevel()" class="btn-game btn-gold w-full py-3.5 text-lg">
+LEVEL BERIKUTNYA ▶
+          </button>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button onclick="Game.restartLevel()" class="btn-game btn-blue py-2.5 text-sm">🔄 MAIN LAGI</button>
+            <button onclick="Game.quitToMenu()" class="btn-game btn-purple py-2.5 text-sm">🏠 MENU UTAMA</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- GAME OVER MODAL -->
+      <div id="modal-gameover" class="hidden panel-card w-full max-w-sm p-6 text-center animate-pop">
+        <div class="text-5xl mb-2">⏰</div>
+        <h3 class="font-display text-3xl text-rose-400 mb-1">WAKTU HABIS!</h3>
+        <p class="text-xs uppercase tracking-widest text-purple-200 mb-4">GAME OVER</p>
+
+        <div class="bg-indigo-950/80 border border-rose-400/40 rounded-2xl p-3.5 mb-4 space-y-1.5 text-sm">
+          <div class="flex justify-between">
+            <span class="text-purple-200">Perbedaan Ditemukan:</span>
+            <span id="go-found" class="font-display text-yellow-300">7 / 10</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-purple-200">Skor Tercapai:</span>
+            <span id="go-score" class="font-display text-white">700</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2.5">
+          <button onclick="AdManager.openRewardFlow('second_chance')" class="btn-game btn-gold w-full py-3.5 text-sm sm:text-base">
+            🎁 TONTON SIMULASI REWARD (+30d)
+            </button>
+          <button onclick="Game.restartLevel()" class="btn-game btn-blue w-full py-3 text-base">
+            🔄 COBA LAGI
+          </button>
+          <button onclick="Game.quitToMenu()" class="btn-game btn-glass w-full py-2.5 text-sm">
+            🏠 MENU UTAMA
+          </button>
+        </div>
+      </div>
+
+      <!-- REWARDED AD SIMULATION MODAL -->
+      <div id="modal-ad-sim" class="hidden panel-card w-full max-w-sm p-6 text-center animate-pop">
+        <div class="inline-block px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300 text-amber-300 text-xs font-black tracking-wider mb-3">
+          📺 SIMULASI IKLAN REWARD
+        </div>
+
+        <!-- Step 1: Countdown View -->
+        <div id="ad-step-watch">
+          <div class="w-full h-36 rounded-2xl bg-gradient-to-br from-blue-600 via-purple-700 to-pink-600 border-2 border-white/30 flex flex-col items-center justify-center p-4 mb-4 relative overflow-hidden">
+            <div class="text-4xl mb-1 animate-bounce">🎮✨</div>
+            <div class="font-display text-lg text-white">MATA JELI PREMIUM</div>
+            <div class="text-xs text-cyan-200">Adapter: <span id="ad-adapter-badge" class="underline font-bold">MockAdAdapter</span></div>
+          </div>
+
+          <p class="text-sm text-purple-100 mb-2">
+            Hadiah terbuka dalam <span id="ad-countdown" class="font-display text-yellow-300 text-lg">5</span> detik...
+          </p>
+          <div class="w-full h-3.5 bg-indigo-950 rounded-full overflow-hidden border border-white/20 p-0.5 mb-4">
+            <div id="ad-progress-bar" class="h-full rounded-full bg-gradient-to-r from-yellow-300 to-amber-500 transition-all duration-200" style="width: 0%"></div>
+          </div>
+          <button id="btn-claim-ad" disabled onclick="AdManager.onSimulationCompleteClaim()" class="btn-game btn-gold w-full py-3.5 text-base">
+            ⏳ TUNGGU SELESAI...
+          </button>
+        </div>
+
+        <!-- Step 2: Choose Reward View -->
+        <div id="ad-step-choose" class="hidden">
+          <h4 class="font-display text-xl text-yellow-300 mb-1">🎉 PILIH HADIAH KAMU!</h4>
+          <p class="text-xs text-purple-200 mb-4">Pilih satu hadiah spesial di bawah ini:</p>
+
+          <div class="flex flex-col gap-2.5">
+            <button id="rew-opt-second" onclick="AdManager.grantReward('second_chance')" class="hidden btn-game btn-green w-full py-3 text-sm">
+              💖 KESEMPATAN KEDUA (+30 Detik, Progress Tetap!)
+            </button>
+            <button id="rew-opt-time" onclick="AdManager.grantReward('time')" class="btn-game btn-blue w-full py-3 text-sm">
+              ⏱️ +30 DETIK WAKTU TAMBAHAN
+            </button>
+            <button onclick="AdManager.grantReward('hint')" class="btn-game btn-purple w-full py-3 text-sm">
+              💡 +2 HINT GRATIS
+            </button>
+            <button onclick="AdManager.grantReward('coins')" class="btn-game btn-gold w-full py-3 text-sm">
+              🪙 +100 KOIN EMAS
+            </button>
+          </div>
+        </div>
+      </div>
+       <!-- SETTINGS & ADMOB INFO MODAL -->
+      <div id="modal-settings" class="hidden panel-card w-full max-w-sm p-5 text-center animate-pop max-h-[90vh] overflow-y-auto custom-scroll">
+        <h3 class="font-display text-2xl text-yellow-300 mb-4">⚙️ PENGATURAN</h3>
+
+        <div class="space-y-3 mb-5 text-left">
+          <!-- Music Toggle -->
+          <div class="flex items-center justify-between bg-indigo-950/75 px-4 py-3 rounded-2xl border border-white/15">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xl">🎵</span>
+              <span class="font-bold text-sm">Musik Latar</span>
+            </div>
+            <div id="toggle-music" onclick="Settings.toggle('music')" class="switch-track active">
+              <div class="switch-thumb"></div>
+            </div>
+          </div>
+
+          <!-- SFX Toggle -->
+          <div class="flex items-center justify-between bg-indigo-950/75 px-4 py-3 rounded-2xl border border-white/15">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xl">🔊</span>
+              <span class="font-bold text-sm">Efek Suara</span>
+            </div>
+            <div id="toggle-sfx" onclick="Settings.toggle('sfx')" class="switch-track active">
+              <div class="switch-thumb"></div>
+            </div>
+          </div>
+
+          <!-- Vibration Toggle -->
+          <div class="flex items-center justify-between bg-indigo-950/75 px-4 py-3 rounded-2xl border border-white/15">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xl">📳</span>
+              <span class="font-bold text-sm">Getaran (Haptic)</span>
+            </div>
+            <div id="toggle-vibe" onclick="Settings.toggle('vibe')" class="switch-track active">
+              <div class="switch-thumb"></div>
+            </div>
+          </div>
+        <!-- Banner Ad Toggle (For Testing) -->
+          <div class="flex items-center justify-between bg-indigo-950/75 px-4 py-3 rounded-2xl border border-white/15">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xl">📢</span>
+              <span class="font-bold text-sm">Slot Banner Ad</span>
+            </div>
+            <div id="toggle-banner" onclick="Settings.toggle('banner')" class="switch-track active">
+              <div class="switch-thumb"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Developer AdMob & Android Capacitor Status Box -->
+        <div class="bg-slate-950/85 border border-cyan-400/40 rounded-2xl p-3 text-left text-[11px] text-cyan-100 mb-4 space-y-1">
+          <div class="font-black text-yellow-300 uppercase tracking-wider flex justify-between">
+            <span>Status SDK AdMob & Android</span>
+            <span class="text-emerald-400">SIAP BUILD</span>
+          </div>
+          <div>• Package: <code class="text-cyan-300">com.matajeligame.spotthedifference</code></div>
+          <div>• Active Adapter: <code id="info-adapter" class="text-amber-300">MockAdAdapter (Preview)</code></div>
+          <div>• Test App ID: <code class="text-slate-300">ca-app-pub-3940256099942544~3347511713</code></div>
+          <div>• Status Native: <span class="text-rose-300">Menunggu Capacitor + ID Produksi</span></div>
+        </div>
+
+        <!-- Reset Progress -->
+        <div id="reset-confirm-box" class="hidden bg-rose-950/90 border border-rose-400 rounded-2xl p-3 mb-3">
+          <p class="text-xs font-bold text-rose-200 mb-2">Yakin hapus semua bintang, koin, dan level?</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="document.getElementById('reset-confirm-box').classList.add('hidden')" class="btn-game btn-glass py-2 text-xs">BATAL</button>
+            <button onclick="Storage.resetAll()" class="btn-game btn-red py-2 text-xs">YA, RESET</button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2.5">
+          <button onclick="document.getElementById('reset-confirm-box').classList.remove('hidden')" class="btn-game btn-red w-full py-2.5 text-xs">
+            🗑️ RESET PROGRESS PEMAIN
+          </button>
+          <button onclick="Settings.close()" class="btn-game btn-blue w-full py-3 text-base">
+            SIMPAN & TUTUP
+          </button>
+        </div>
+      </div>
+
+    </div>
+    <!-- Floating Toast Notification -->
+    <div id="toast" class="pointer-events-none fixed top-16 left-1/2 -translate-x-1/2 z-50 opacity-0 transition-all duration-300 bg-indigo-950/95 border-2 border-yellow-300 text-white px-4 py-2 rounded-full font-bold text-xs sm:text-sm shadow-2xl whitespace-nowrap">
+      Pesan Notifikasi
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. MODULAR MONETIZATION ARCHITECTURE (AdManager + MockAdAdapter + AdMobAdapter)
+     * ============================================================================
+     * Dirancang agar mudah beralih dari simulasi browser (MockAdAdapter) ke SDK
+     * Google AdMob asli (@capacitor-community/admob) saat dibuild menjadi APK Android.
+     */
+    const ADMOB_CONFIG = {
+      platform: 'android',
+      packageId: 'com.matajeligame.spotthedifference',
+      useNativeAdMob: false, // Ubah ke true saat sudah install @capacitor-community/admob & isi ID produksi
+      // Google Official Test IDs (Wajib digunakan saat development)
+      appId: 'ca-app-pub-3940256099942544~3347511713',
+      bannerAdUnitId: 'ca-app-pub-3940256099942544/6300978111',
+      interstitialAdUnitId: 'ca-app-pub-3940256099942544/1033173712',
+      rewardedAdUnitId: 'ca-app-pub-3940256099942544/5224354917',
+      interstitialEveryNLevels: 3, // Frequency capping: tampil maksimal tiap 3 level selesai
+      userConsentGranted: true
+    };
+
+    class MockAdAdapter {
+      constructor() {
+        this.name = 'MockAdAdapter';
+        this.bannerVisible = true;
+      }
+      async initialize() {
+        return { initialized: true, mode: 'simulation' };
+      }
+      renderBanner(containerEl, enabled) {
+        if (!containerEl) return;
+        if (!enabled) {
+          containerEl.innerHTML = '';
+          return;
+        }
+        containerEl.innerHTML = `
+          <div class="w-full h-12 rounded-xl bg-gradient-to-r from-slate-900/90 via-indigo-950/90 to-slate-900/90 border border-white/15 flex items-center justify-between px-3 shadow-inner">
+            <div class="flex items-center gap-2">
+              <span class="px-1.5 py-0.5 rounded bg-yellow-400 text-indigo-950 font-black text-[9px]">IKLAN</span>
+              <span class="text-[11px] text-purple-200 font-bold truncate">Slot Banner AdMob (320x50) • Test Mode</span>
+            </div>
+            <span class="text-[10px] text-cyan-300 font-extrabold">MATA JELI</span>
+          </div>
+        `;
+      }
+      async showInterstitial() {
+        // Simulasi non-intrusif di browser
+        UI.showToast('📺 [Simulasi Interstitial AdMob Selesai]');
+        return true;
+      }
+    }
+    class AdMobAdapter {
+      constructor(config) {
+        this.name = 'AdMobAdapter (Capacitor Native)';
+        this.config = config;
+        this.plugin = null;
+      }
+      async initialize() {
+        try {
+          if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob) {
+            this.plugin = window.Capacitor.Plugins.AdMob;
+            await this.plugin.initialize({
+              requestTrackingAuthorization: true,
+              testingDevices: ['EMULATOR'],
+              initializeForTesting: true
+            });
+            return { initialized: true, mode: 'native' };
+          }
+        } catch (err) {
+          console.warn('AdMob native plugin belum tersedia, fallback ke MockAdAdapter:', err);
+        }
+        return { initialized: false, mode: 'fallback' };
+      }
+      renderBanner(containerEl, enabled) {
+        if (this.plugin && enabled) {
+          this.plugin.showBanner({
+            adId: this.config.bannerAdUnitId,
+            adSize: 'ADAPTIVE_BANNER',
+            position: 'BOTTOM_CENTER',
+            margin: 0
+          }).catch(() => {});
+        } else if (this.plugin && !enabled) {
+          this.plugin.hideBanner().catch(() => {});
+        }
+      }
+      async showInterstitial() {
+        if (!this.plugin) return false;
+        await this.plugin.prepareInterstitial({ adId: this.config.interstitialAdUnitId });
+        await this.plugin.showInterstitial();
+        return true;
+      }
+    }
+
+    const AdManager = {
+      adapter: null,
+      context: 'menu',
+      sessionClaimed: false,
+      timerInterval: null,
+      levelsCompletedSinceAd: 0,
+
+      async init() {
+        if (ADMOB_CONFIG.useNativeAdMob) {
+          const native = new AdMobAdapter(ADMOB_CONFIG);
+          const res = await native.initialize();
+          this.adapter = res.initialized ? native : new MockAdAdapter();
+        } else {
+          this.adapter = new MockAdAdapter();
+          await this.adapter.initialize();
+        }
+        const badge = document.getElementById('ad-adapter-badge');
+        const info = document.getElementById('info-adapter');
+        if (badge) badge.textContent = this.adapter.name;
+        if (info) info.textContent = this.adapter.name;
+        this.refreshBanners();
+      },
+
+      refreshBanners() {
+        const enabled = State.settings.banner;
+        this.adapter.renderBanner(document.getElementById('banner-slot-menu'), enabled);
+        this.adapter.renderBanner(document.getElementById('banner-slot-levels'), enabled);
+      },
+
+      onLevelCompleted() {
+        this.levelsCompletedSinceAd++;
+        if (this.levelsCompletedSinceAd >= ADMOB_CONFIG.interstitialEveryNLevels) {
+          this.levelsCompletedSinceAd = 0;
+          this.adapter.showInterstitial();
+        }
+      },
+
+      openRewardFlow(sourceContext) {
+        this.context = sourceContext; // 'menu' | 'gameplay' | 'second_chance'
+        this.sessionClaimed = false;
+        if (sourceContext === 'gameplay' && Game.isPlaying) {
+          Game.isPaused = true;
+        }
+
+        // Reset modal UI
+        document.getElementById('ad-step-watch').classList.remove('hidden');
+        document.getElementById('ad-step-choose').classList.add('hidden');
+
+        const claimBtn = document.getElementById('btn-claim-ad');
+        claimBtn.disabled = true;
+        claimBtn.textContent = '⏳ TUNGGU SELESAI...';
+        const bar = document.getElementById('ad-progress-bar');
+        const countEl = document.getElementById('ad-countdown');
+        bar.style.width = '0%';
+        countEl.textContent = '5';
+
+        UI.openModal('modal-ad-sim');
+
+        let elapsed = 0;
+        const totalMs = 5000;
+        const stepMs = 100;
+        clearInterval(this.timerInterval);
+
+        this.timerInterval = setInterval(() => {
+          elapsed += stepMs;
+          const pct = Math.min(100, (elapsed / totalMs) * 100);
+          bar.style.width = pct + '%';
+          const rem = Math.max(0, Math.ceil((totalMs - elapsed) / 1000));
+          countEl.textContent = rem;
+
+          if (elapsed >= totalMs) {
+            clearInterval(this.timerInterval);
+            claimBtn.disabled = false;
+            claimBtn.textContent = '🎁 KLAIM HADIAH';
+            Sound.play('chime');
+          }
+        }, stepMs);
+      },
+
+      onSimulationCompleteClaim() {
+        if (this.sessionClaimed) return;
+        document.getElementById('ad-step-watch').classList.add('hidden');
+        document.getElementById('ad-step-choose').classList.remove('hidden');
+
+        // Tampilkan opsi kesempatan kedua hanya saat Game Over
+        const secondOpt = document.getElementById('rew-opt-second');
+        const timeOpt = document.getElementById('rew-opt-time');
+        if (this.context === 'second_chance') {
+          secondOpt.classList.remove('hidden');
+          timeOpt.classList.add('hidden');
+        } else {
+          secondOpt.classList.add('hidden');
+          if (this.context === 'gameplay') {
+            timeOpt.classList.remove('hidden');
+          } else {
+            timeOpt.classList.add('hidden');
+          }
+        }
+      },
+
+      grantReward(type) {
+        if (this.sessionClaimed) return;
+        this.sessionClaimed = true;
+        Sound.play('victory');
+        Haptics.vibrate([40, 40, 80]);
+
+        UI.closeAllModals();
+
+        if (type === 'coins') {
+          State.coins += 100;
+          Storage.save();
+          UI.syncCounters();
+          UI.showToast('🪙 +100 Koin Emas berhasil diklaim!');
+          if (this.context === 'gameplay') Game.isPaused = false;
+        } else if (type === 'hint') {
+          if (this.context === 'gameplay') {
+            Game.hintsRemaining += 2;
+            Game.updateHUD();
+            Game.isPaused = false;
+          } else {
+            State.bonusHints += 2;
+            Storage.save();
+          }
+          UI.showToast('💡 +2 Hint Gratis berhasil ditambahkan!');
+        } else if (type === 'time') {
+          Game.timeLeft += 30;
+          Game.updateHUD();
+          Game.isPaused = false;
+          UI.showToast('⏱️ +30 Detik waktu tambahan!');
+        } else if (type === 'second_chance') {
+          // Kesempatan kedua tanpa mereset progress perbedaan yang sudah ditemukan
+          Game.timeLeft = 30;
+          Game.isGameOver = false;
+          Game.isPaused = false;
+          Game.isPlaying = true;
+          Game.updateHUD();
+          UI.showToast('💖 Kesempatan Kedua! +30 Detik, lanjutkan!');
+        }
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 2. WEB AUDIO API SYNTHESIZER & HAPTICS
+     * ============================================================================
+     */
+    const Sound = {
+      ctx: null,
+      bgmTimer: null,
+      bgmStep: 0,
+      ensureCtx() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      },
+
+      play(type) {
+        if (!State.settings.sfx) return;
+        this.ensureCtx();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        if (type === 'tap') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(780, now + 0.08);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        } else if (type === 'found') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(587.33, now); // D5
+          osc.frequency.setValueAtTime(880, now + 0.09); // A5
+          osc.frequency.setValueAtTime(1174.66, now + 0.18); // D6
+          gain.gain.setValueAtTime(0.24, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(190, now);
+          osc.frequency.linearRampToValueAtTime(125, now + 0.22);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        } else if (type === 'hint') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(700, now);
+          osc.frequency.exponentialRampToValueAtTime(1320, now + 0.25);
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else if (type === 'chime') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, now);
+          osc.frequency.setValueAtTime(1318.5, now + 0.1);
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        } else if (type === 'victory') {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const o = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            o.type = 'triangle';
+            o.connect(g);
+            g.connect(this.ctx.destination);
+            o.frequency.setValueAtTime(freq, now + idx * 0.11);
+            g.gain.setValueAtTime(0.22, now + idx * 0.11);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.35);
+            o.start(now + idx * 0.11);
+            o.stop(now + idx * 0.11 + 0.35);
+          });
+        }
+      },
+
+      startBgm() {
+        this.stopBgm();
+        if (!State.settings.music) return;
+        const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 783.99];
+        this.bgmTimer = setInterval(() => {
+          if (!State.settings.music || document.hidden) return;
+          this.ensureCtx();
+          if (!this.ctx || this.ctx.state !== 'running') return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(melody[this.bgmStep % melody.length], now);
+          gain.gain.setValueAtTime(0.032, now);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.38);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.4);
+          this.bgmStep++;
+        }, 480);
+      },
+
+      stopBgm() {
+        if (this.bgmTimer) {
+          clearInterval(this.bgmTimer);
+          this.bgmTimer = null;
+        }
+      }
+    };
+
+    const Haptics = {
+      vibrate(pattern) {
+        if (!State.settings.vibe) return;
+        if (navigator.vibrate) {
+          navigator.vibrate(pattern);
+        }
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 3. STATE & LOCALSTORAGE PERSISTENCE
+     * ============================================================================
+     */
+    const SAVE_KEY = 'mata_jeli_save_v1';
+    const DEFAULT_STATE = {
+      coins: 120,
+      bonusHints: 0,
+      unlockedLevel: 1,
+      lastPlayedLevel: 1,
+      completed: {}, // { [levelId]: { stars: 3, highScore: 1450 } }
+      skipped: {},   // { [levelId]: true }
+      settings: {
+        music: true,
+        sfx: true,
+        vibe: true,
+        banner: true
+      }
+    };
+
+    let State = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+    const Storage = {
+      load() {
+        try {
+          const raw = localStorage.getItem(SAVE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            State = {
+              ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+              ...parsed,
+              settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) }
+            };
+          }
+        } catch (e) {
+          console.warn('Gagal membaca save data:', e);
+        }
+      },
+      save() {
+        try {
+          localStorage.setItem(SAVE_KEY, JSON.stringify(State));
+        } catch (e) {
+          console.warn('Gagal menyimpan save data:', e);
+        }
+      },
+      resetAll() {
+        State = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        this.save();
+        document.getElementById('reset-confirm-box').classList.add('hidden');
+        Settings.syncUI();
+        UI.syncCounters();
+        UI.renderLevelGrid();
+        AdManager.refreshBanners();
+        UI.showToast('🗑️ Semua progress telah di-reset!');
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 4. 20 THEMED LEVELS & DENSE VECTOR SCENE ENGINE (10 DIFFERENCES EACH)
+     * ============================================================================
+     * Setiap level menghasilkan 30+ elemen vektor berlapis (langit, latar belakang,
+     * bangunan/alam, karakter hidup, properti tengah, & detail latar depan) serta
+     * tepat 10 perbedaan yang tersebar merata di seluruh area kanvas (600x480).
+     */
+    const LEVELS_DATA = [
+      { id: 1,  title: 'Rumah dan Taman',     theme: 'house',      sky: ['#56ccf2', '#a8edea'], ground: ['#52b788', '#2d6a4f'], accent: '#ff6b6b' },
+      { id: 2,  title: 'Kebun Binatang',      theme: 'zoo',        sky: ['#4facfe', '#b5fffc'], ground: ['#8ac926', '#55a630'], accent: '#ff9f1c' },
+      { id: 3,  title: 'Pantai Tropis',       theme: 'beach',      sky: ['#00b4d8', '#90e0ef'], ground: ['#ffd166', '#f4a261'], accent: '#ef476f' },
+      { id: 4,  title: 'Kamar Tidur',         theme: 'bedroom',    sky: ['#c77dff', '#e0aaff'], ground: ['#f4a261', '#e76f51'], accent: '#4cc9f0' },
+      { id: 5,  title: 'Dapur Penuh Makanan', theme: 'kitchen',    sky: ['#ffe5d9', '#ffcad4'], ground: ['#d4a373', '#bc6c25'], accent: '#e63946' },
+      { id: 6,  title: 'Taman Bermain',       theme: 'playground', sky: ['#48cae4', '#caf0f8'], ground: ['#70e000', '#38b000'], accent: '#ffbe0b' },
+      { id: 7,  title: 'Kota yang Ramai',     theme: 'city',       sky: ['#3a86ff', '#8ecae6'], ground: ['#6c757d', '#495057'], accent: '#ff006e' },
+      { id: 8,  title: 'Hutan Ajaib',         theme: 'magicforest',sky: ['#3c096c', '#9d4edd'], ground: ['#2d6a4f', '#1b4332'], accent: '#ffea00' },
+      { id: 9,  title: 'Dunia Bawah Laut',    theme: 'underwater', sky: ['#0077b6', '#00b4d8'], ground: ['#e9c46a', '#f4a261'], accent: '#ff595e' },
+      { id: 10, title: 'Toko Permen',         theme: 'candy',      sky: ['#ffafcc', '#ffc8dd'], ground: ['#cdb4db', '#bde0fe'], accent: '#ff006e' },
+      { id: 11, title: 'Peternakan',          theme: 'farm',       sky: ['#60d394', '#aaf683'], ground: ['#a7c957', '#6a994e'], accent: '#bc4749' },
+      { id: 12, title: 'Ruang Kelas',         theme: 'classroom',  sky: ['#bde0fe', '#a2d2ff'], ground: ['#ddb892', '#b08968'], accent: '#fb5607' },
+      { id: 13, title: 'Kafe Lucu',           theme: 'cafe',       sky: ['#f8edeb', '#fcd5ce'], ground: ['#d5bdaf', '#e3d5ca'], accent: '#d62828' },
+      { id: 14, title: 'Taman Bunga',         theme: 'flower',     sky: ['#72efdd', '#80ffdb'], ground: ['#55a630', '#2b9348'], accent: '#f72585' },
+      { id: 15, title: 'Kastil Kerajaan',     theme: 'castle',     sky: ['#4361ee', '#4cc9f0'], ground: ['#52b788', '#40916c'], accent: '#ffb703' },
+      { id: 16, title: 'Dunia Dinosaurus',    theme: 'dino',       sky: ['#f77f00', '#fcbf49'], ground: ['#606c38', '#283618'], accent: '#d62828' },
+      { id: 17, title: 'Luar Angkasa',        theme: 'space',      sky: ['#0b090a', '#240046'], ground: ['#5a189a', '#3c096c'], accent: '#00f5d4' },
+      { id: 18, title: 'Pasar Buah',          theme: 'market',     sky: ['#90e0ef', '#caf0f8'], ground: ['#e9c46a', '#e76f51'], accent: '#e63946' },
+      { id: 19, title: 'Desa Salju',          theme: 'snow',       sky: ['#48bfe3', '#ade8f4'], ground: ['#edf2f4', '#d8e2dc'], accent: '#ef233c' },
+      { id: 20, title: 'Pulau Harta Karun',   theme: 'treasure',   sky: ['#0096c7', '#48cae4'], ground: ['#f4a261', '#e76f51'], accent: '#ffb703' }
+    ];
+
+    /**
+     * Deterministic PRNG per level so illustrations are always crisp, reproducible,
+     * and packed with rich details without layout shifts.
+     */
+    function mulberry32(seed) {
+      return function() {
+        let t = seed += 0x6D2B79F5;
+        t = Math.imul(t ^ t >>> 15, t | 1);
+        t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
+    }
+   /**
+     * Generates exact 10 well-spaced differences for a given level (logical space: 600x480)
+     * Types:
+     * 0: missing_obj   (Objek hilang di panel kanan)
+     * 1: added_obj     (Objek tambahan di panel kanan)
+     * 2: color_change  (Perubahan warna objek)
+     * 3: shape_change  (Perubahan bentuk: bulat <-> bintang/segitiga)
+     * 4: size_change   (Perubahan ukuran signifikan)
+     * 5: pos_shift     (Perubahan posisi bergeser)
+     * 6: expression    (Perubahan ekspresi karakter/hewan)
+     * 7: pattern       (Perubahan pola/garis/polkadot)
+     * 8: accessory     (Perubahan aksesori: topi/pita/kacamata)
+     * 9: bg_detail     (Perubahan detail latar/awan/jendela)
+     */
+    function buildLevelDifferences(level) {
+      const rng = mulberry32(level.id * 9973 + 1337);
+      // 10 grid zones across 600x480 so differences NEVER overlap and cover all regions
+      const zones = [
+        { x: 85,  y: 75  }, { x: 240, y: 68  }, { x: 410, y: 72  }, { x: 525, y: 92  },
+        { x: 110, y: 215 }, { x: 300, y: 205 }, { x: 485, y: 225 },
+        { x: 95,  y: 375 }, { x: 305, y: 385 }, { x: 500, y: 370 }
+      ];
+
+      const types = [
+        'bg_detail', 'missing_obj', 'added_obj', 'color_change',
+        'accessory', 'expression', 'shape_change',
+        'pattern', 'size_change', 'pos_shift'
+      ];
+
+      const palettes = [
+        ['#ff3b6b', '#00d2ff'],
+        ['#ffbe0b', '#8338ec'],
+        ['#06d6a0', '#ff5400'],
+        ['#ff006e', '#3a86ff'],
+        ['#fb5607', '#2ec4b6']
+      ];
+
+      return zones.map((z, idx) => {
+        const jx = (rng() - 0.5) * 34;
+        const jy = (rng() - 0.5) * 28;
+        const pal = palettes[(level.id + idx) % palettes.length];
+        return {
+          id: idx,
+          type: types[idx],
+          x: Math.round(z.x + jx),
+          y: Math.round(z.y + jy),
+          r: 34, // Hit radius in 600x480 logical space
+          colorA: pal[0],
+          colorB: pal[1],
+          seed: Math.floor(rng() * 1000)
+        };
+      });
+    }
+
+    /**
+     * Rich Vector Illustration Renderer (Logical Canvas: 600 x 480)
+     * Draws dense background, middleground, themed hero structures, lively characters,
+     * foreground details, and renders each of the 10 differences cleanly for variant 0 vs 1.
+     */
+    const SceneRenderer = {
+      W: 600,
+      H: 480,
+
+      drawScene(ctx, level, variant, diffs, foundSet, hintDiffId) {
+        const W = this.W;
+        const H = this.H;
+        const rng = mulberry32(level.id * 4129);
+
+        ctx.save();
+        ctx.clearRect(0, 0, W, H);
+
+        // 1. SKY / BACKDROP GRADIENT
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, H * 0.68);
+        skyGrad.addColorStop(0, level.sky[0]);
+        skyGrad.addColorStop(1, level.sky[1]);
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Ambient Stars / Bubbles / Sunbeams depending on theme
+        if (level.theme === 'space' || level.theme === 'magicforest') {
+          for (let i = 0; i < 42; i++) {
+            const sx = rng() * W;
+            const sy = rng() * (H * 0.62);
+            const sr = 1.2 + rng() * 2.5;
+            ctx.fillStyle = i % 3 === 0 ? '#ffe45e' : '#ffffff';
+            ctx.beginPath();
+            ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        } else if (level.theme === 'underwater') {
+          // Sun rays from top
+          ctx.fillStyle = 'rgba(255,255,255,0.12)';
+          for (let r = 0; r < 5; r++) {
+            ctx.beginPath();
+            ctx.moveTo(60 + r * 120, 0);
+            ctx.lineTo(120 + r * 120, 0);
+            ctx.lineTo(180 + r * 110, H * 0.75);
+            ctx.lineTo(30 + r * 110, H * 0.75);
+            ctx.closePath();
+            ctx.fill();
+          }
+        } else if (level.theme === 'bedroom' || level.theme === 'kitchen' || level.theme === 'classroom' || level.theme === 'cafe' || level.theme === 'candy') {
+          // Decorative Indoor Wallpaper Stripes & Wainscoting
+          ctx.fillStyle = 'rgba(255,255,255,0.18)';
+          for (let sx = 0; sx < W; sx += 36) {
+            ctx.fillRect(sx, 0, 14, H * 0.68);
+          }
+          // Wall trim molding
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, H * 0.56, W, 10);
+        } else {
+          // Glowing Sun / Moon
+          ctx.fillStyle = 'rgba(255, 243, 176, 0.35)';
+          ctx.beginPath();
+          ctx.arc(510, 68, 46, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#ffd166';
+          ctx.beginPath();
+          ctx.arc(510, 68, 30, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 2. DISTANT HILLS / MOUNTAINS / CITY SKYLINE / CORAL REEFS (Background Layer)
+        this.drawBackgroundLayer(ctx, level, rng);
+
+        // 3. GROUND / FLOOR GRADIENT
+        const groundGrad = ctx.createLinearGradient(0, H * 0.58, 0, H);
+        groundGrad.addColorStop(0, level.ground[0]);
+        groundGrad.addColorStop(1, level.ground[1]);
+        ctx.fillStyle = groundGrad;
+        ctx.beginPath();
+        ctx.moveTo(0, H * 0.60);
+        ctx.quadraticCurveTo(W * 0.5, H * 0.54, W, H * 0.61);
+        ctx.lineTo(W, H);
+        ctx.lineTo(0, H);
+        ctx.closePath();
+        ctx.fill(); 
+      // Ground Texture Details (Tiles, Grass Blades, Waves, Snow Drifts)
+        this.drawGroundDetails(ctx, level, rng);
+
+        // 4. HERO THEMED STRUCTURES & DENSE PROPS (Middle Ground)
+        this.drawThemedCenterpiece(ctx, level, rng);
+
+        // 5. DENSE SURROUNDING PROPS (Trees, Flowers, Lanterns, Clouds, Books, Toys, Food)
+        this.drawDenseProps(ctx, level, rng);
+
+        // 6. THE 10 EXPLICIT DIFFERENCE OBJECTS (Guaranteed crisp & distinct!)
+        diffs.forEach((d) => {
+          this.drawDifferenceItem(ctx, level, d, variant);
+        });
+
+        // 7. FOREGROUND BORDER BUSHES / FRAME ACCENTS (Depth Layer)
+        this.drawForegroundAccents(ctx, level);
+
+        // 8. FOUND MARKERS & HINT SPOTLIGHT OVERLAY
+        diffs.forEach((d) => {
+          if (foundSet.has(d.id)) {
+            this.drawFoundRing(ctx, d.x, d.y, d.r);
+          } else if (hintDiffId === d.id) {
+            this.drawHintSpotlight(ctx, d.x, d.y, d.r);
+          }
+        });
+
+        ctx.restore();
+      },
+
+      drawBackgroundLayer(ctx, level, rng) {
+        const W = this.W, H = this.H;
+        const t = level.theme;
+
+        if (t === 'city') {
+          // Dense colorful skyline silhouettes
+          const bColors = ['#4361ee', '#3f37c9', '#4895ef', '#560bad', '#7209b7'];
+          for (let i = 0; i < 11; i++) {
+            const bw = 46 + (i % 3) * 18;
+            const bh = 110 + ((i * 37) % 115);
+            const bx = i * 54 - 10;
+            const by = H * 0.60 - bh;
+            ctx.fillStyle = bColors[i % bColors.length];
+            this.roundRect(ctx, bx, by, bw, bh + 20, 6, true, false);
+            // Tiny lit windows
+            ctx.fillStyle = '#ffe45e';
+            for (let wy = by + 12; wy < H * 0.56; wy += 18) {
+              for (let wx = bx + 8; wx < bx + bw - 10; wx += 14) {
+                if ((wx + wy + i) % 3 !== 0) ctx.fillRect(wx, wy, 7, 9);
+              }
+            }
+          }
+        } else if (t === 'space') {
+          // Ringed Planet & Nebula in background
+          ctx.fillStyle = '#ff9e00';
+          ctx.beginPath();
+          ctx.arc(140, 115, 38, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#ffd166';
+          ctx.lineWidth = 7;
+          ctx.beginPath();
+          ctx.ellipse(140, 115, 66, 16, -0.25, 0, Math.PI * 2);
+          ctx.stroke();
+        } else if (t === 'bedroom' || t === 'kitchen' || t === 'classroom' || t === 'cafe' || t === 'candy') {
+          // Framed Wall Pictures & Curtains
+          this.roundRect(ctx, 42, 42, 74, 56, 8, '#fff3b0', '#8d5524', 4);
+          ctx.fillStyle = '#4cc9f0';
+          ctx.fillRect(48, 48, 62, 44);
+          ctx.fillStyle = '#52b788';
+          ctx.beginPath();
+          ctx.arc(79, 92, 26, Math.PI, 0);
+          ctx.fill();
+
+          this.roundRect(ctx, 480, 46, 78, 56, 8, '#fff3b0', '#8d5524', 4);
+          ctx.fillStyle = '#ffafcc';
+          ctx.fillRect(486, 52, 66, 44);
+          ctx.fillStyle = '#ffbe0b';
+          ctx.beginPath();
+          ctx.arc(519, 74, 14, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          // Rolling Layered Hills / Volcanoes / Icebergs
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
+          ctx.beginPath();
+          ctx.moveTo(0, H * 0.60);
+          ctx.quadraticCurveTo(150, H * 0.34, 310, H * 0.58);
+          ctx.quadraticCurveTo(460, H * 0.36, W, H * 0.58);
+          ctx.lineTo(W, H * 0.65);
+          ctx.lineTo(0, H * 0.65);
+          ctx.closePath();
+          ctx.fill();
+
+          if (t === 'dino') {
+            // Volcano with smoke puff
+            ctx.fillStyle = '#582f0e';
+            ctx.beginPath();
+            ctx.moveTo(150, H * 0.58);
+            ctx.lineTo(205, H * 0.32);
+            ctx.lineTo(235, H * 0.32);
+            ctx.lineTo(290, H * 0.58);
+            ctx.closePath();
+            ctx.fill();
+            ctx.fillStyle = '#ff5400';
+            ctx.beginPath();
+            ctx.moveTo(205, H * 0.32);
+            ctx.lineTo(235, H * 0.32);
+            ctx.lineTo(226, H * 0.42);
+            ctx.lineTo(214, H * 0.39);
+            ctx.closePath();
+            ctx.fill();
+          }
+        }
+      },
+      drawGroundDetails(ctx, level, rng) {
+        const W = this.W, H = this.H;
+        // Cobblestone / Sand Dots / Grass Tufts / Checkered Floor
+        if (['kitchen', 'cafe', 'candy', 'classroom', 'bedroom'].includes(level.theme)) {
+          ctx.fillStyle = 'rgba(255,255,255,0.16)';
+          for (let row = 0; row < 5; row++) {
+            for (let col = 0; col < 10; col++) {
+              if ((row + col) % 2 === 0) {
+                ctx.fillRect(col * 60, H * 0.60 + row * 40, 60, 40);
+              }
+            }
+          }
+        } else {
+          // Winding pathway / River / Snow trail
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+          ctx.beginPath();
+          ctx.moveTo(250, H * 0.58);
+          ctx.bezierCurveTo(210, H * 0.72, 370, H * 0.84, 290, H);
+          ctx.lineTo(365, H);
+          ctx.bezierCurveTo(430, H * 0.84, 280, H * 0.72, 310, H * 0.58);
+          ctx.closePath();
+          ctx.fill();
+
+          // Small pebbles, grass tufts & flowers scattered across ground
+          for (let i = 0; i < 28; i++) {
+            const gx = 20 + rng() * (W - 40);
+            const gy = H * 0.62 + rng() * (H * 0.34);
+            ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.14)';
+            ctx.beginPath();
+            ctx.ellipse(gx, gy, 5 + rng() * 6, 2.5 + rng() * 2, 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      },
+
+      drawThemedCenterpiece(ctx, level, rng) {
+        const t = level.theme;
+        // Central Rich Architecture / Main Scene Anchor
+        if (t === 'house' || t === 'snow' || t === 'farm') {
+          const wallColor = t === 'farm' ? '#d62828' : (t === 'snow' ? '#f8f9fa' : '#ffbe0b');
+          const roofColor = t === 'farm' ? '#6c757d' : (t === 'snow' ? '#48cae4' : '#e63946');
+          // Main Cottage / Barn
+          this.roundRect(ctx, 185, 165, 175, 135, 12, wallColor, '#2b2d42', 4);
+          // Pitched Roof
+          ctx.fillStyle = roofColor;
+          ctx.strokeStyle = '#2b2d42';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(168, 172);
+          ctx.lineTo(272, 102);
+          ctx.lineTo(376, 172);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          // Chimney
+          this.roundRect(ctx, 322, 110, 24, 42, 4, '#bc4749', '#2b2d42', 3);
+          // Door & Windows
+          this.roundRect(ctx, 252, 232, 40, 68, 16, '#8d5524', '#2b2d42', 3);
+          ctx.fillStyle = '#ffd166';
+          ctx.beginPath();
+          ctx.arc(284, 268, 4, 0, Math.PI * 2);
+          ctx.fill();
+          this.roundRect(ctx, 202, 200, 34, 34, 6, '#90e0ef', '#2b2d42', 3);
+          this.roundRect(ctx, 308, 200, 34, 34, 6, '#90e0ef', '#2b2d42', 3);
+        } else if (t === 'castle') {
+          // Fairy Tale Castle
+          this.roundRect(ctx, 180, 155, 190, 150, 8, '#e0aaff', '#3c096c', 4);
+          this.roundRect(ctx, 155, 125, 45, 180, 6, '#c77dff', '#3c096c', 4);
+          this.roundRect(ctx, 350, 125, 45, 180, 6, '#c77dff', '#3c096c', 4);
+          // Turret Cones
+          [177, 275, 372].forEach((tx, i) => {
+            const ty = i === 1 ? 95 : 125;
+            ctx.fillStyle = '#ff006e';
+            ctx.beginPath();
+            ctx.moveTo(tx - 28, ty);
+            ctx.lineTo(tx, ty - 48);
+            ctx.lineTo(tx + 28, ty);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+          });
+          // Castle Gate
+          this.roundRect(ctx, 248, 225, 54, 80, 26, '#7f4f24', '#3c096c', 4);
+        } else if (t === 'beach' || t === 'treasure') {
+          // Pirate Ship / Beach Cabana & Palm Trees
+          this.drawPalmTree(ctx, 165, 290, -0.2);
+          this.drawPalmTree(ctx, 415, 285, 0.25);
+          if (t === 'treasure') {
+            // Wooden Treasure Chest
+            this.roundRect(ctx, 235, 245, 95, 62, 10, '#9c6644', '#3d1d00', 4);
+            ctx.fillStyle = '#ffb703';
+            ctx.fillRect(235, 268, 95, 10);
+            this.roundRect(ctx, 274, 262, 18, 22, 4, '#ffe45e', '#3d1d00', 3);
+          } else {
+            // Striped Beach Umbrella
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 6;
+            ctx.beginPath();
+            ctx.moveTo(275, 175);
+            ctx.lineTo(275, 300);
+            ctx.stroke();
+            ctx.fillStyle = '#ff595e';
+            ctx.beginPath();
+            ctx.arc(275, 185, 65, Math.PI, 0);
+            ctx.fill();
+          }
+        } else {
+          // Rich Multi-Object Central Counter / Gazebo / Tent / Submarine / Rocket
+          this.roundRect(ctx, 180, 170, 210, 125, 22, 'rgba(255,255,255,0.88)', '#2b2d42', 4);
+          // Striped Awning Top
+          const stripeColors = ['#ff595e', '#ffca3a', '#8ac926', '#1982c4', '#6a4c93'];
+          for (let s = 0; s < 5; s++) {
+            ctx.fillStyle = stripeColors[s];
+            this.roundRect(ctx, 174 + s * 44, 152, 46, 30, 10, stripeColors[s], '#2b2d42', 3);
+          }
+          // Display Shelves / Table Items inside centerpiece
+          ctx.fillStyle = '#ffb703';
+          ctx.fillRect(195, 232, 180, 10);
+          for (let item = 0; item < 5; item++) {
+            ctx.fillStyle = stripeColors[(item + 1) % 5];
+            ctx.beginPath();
+            ctx.arc(215 + item * 35, 218, 12, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          }
+        }
+      },
+
+      drawDenseProps(ctx, level, rng) {
+      // Add 18+ rich non-conflicting background/midground decorative objects
+        // Clouds / Bubbles / Floating Lanterns
+        const cloudPositions = [[155, 52], [335, 48], [455, 128]];
+        cloudPositions.forEach(([cx, cy], idx) => {
+          if (level.theme === 'underwater') {
+            ctx.strokeStyle = 'rgba(255,255,255,0.7)';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(cx, cy + idx * 18, 10 + idx * 3, 0, Math.PI * 2);
+            ctx.stroke();
+          } else if (level.theme !== 'space') {
+            this.drawCloud(ctx, cx, cy, 0.72);
+          }
+        });
+
+        // Side Trees / Bookshelves / Coral / Candy Canes / Rockets
+        this.drawSideDecor(ctx, 42, 235, level, 0);
+        this.drawSideDecor(ctx, 545, 240, level, 1);
+
+        // Cute Secondary Critters & Props on the ground
+        const propSpots = [
+          [165, 355], [225, 420], [385, 415], [435, 345], [195, 298], [390, 295]
+        ];
+        propSpots.forEach(([px, py], i) => {
+          // Decorative Flowers, Mushrooms, Stars, Gifts, Cones
+          const colors = ['#ff595e', '#ffca3a', '#8ac926', '#1982c4', '#ff006e', '#00bbf9'];
+          ctx.fillStyle = colors[i % colors.length];
+          ctx.strokeStyle = '#1b0c42';
+          ctx.lineWidth = 2.5;
+          // 5-petal flower / star prop
+          for (let p = 0; p < 5; p++) {
+            const ang = (p * Math.PI * 2) / 5;
+            ctx.beginPath();
+            ctx.arc(px + Math.cos(ang) * 7, py + Math.sin(ang) * 7, 5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.fillStyle = '#fff3b0';
+          ctx.beginPath();
+          ctx.arc(px, py, 5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        });
+
+        // Bunting Flags strung across upper scene
+        ctx.strokeStyle = '#2b2d42';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(135, 28);
+        ctx.quadraticCurveTo(300, 62, 465, 28);
+        ctx.stroke();
+        const flagCols = ['#ff006e', '#ffbe0b', '#3a86ff', '#06d6a0', '#8338ec'];
+        for (let f = 0; f < 9; f++) {
+          const t = (f + 1) / 10;
+          const fx = 135 + t * 330;
+          const fy = 28 + Math.sin(t * Math.PI) * 17;
+          ctx.fillStyle = flagCols[f % flagCols.length];
+          ctx.beginPath();
+          ctx.moveTo(fx - 8, fy);
+          ctx.lineTo(fx + 8, fy);
+          ctx.lineTo(fx, fy + 16);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        }
+      },
+
+      drawForegroundAccents(ctx, level) {
+        const W = this.W, H = this.H;
+        // Corner lush bushes / coral / snowbanks for rich depth framing
+        const cornerColor = level.theme === 'snow' ? '#ffffff' :
+                            level.theme === 'space' ? '#7209b7' :
+                            level.theme === 'candy' ? '#ff70a6' : '#2b9348';
+        ctx.fillStyle = cornerColor;
+        ctx.strokeStyle = '#1b0c42';
+        ctx.lineWidth = 3;
+
+        [[-10, H - 10, 42], [28, H + 5, 32], [W + 10, H - 10, 44], [W - 30, H + 5, 32]].forEach(([bx, by, br]) => {
+          ctx.beginPath();
+          ctx.arc(bx, by, br, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        });
+      },
+
+      /**
+       * Renders each of the 10 Difference Objects with high visual clarity and contrast
+       * variant === 0 (Left/Top panel), variant === 1 (Right/Bottom panel)
+       */
+      drawDifferenceItem(ctx, level, d, variant) {
+        ctx.save();
+        ctx.strokeStyle = '#1b0c42';
+        ctx.lineWidth = 3;
+
+        switch (d.type) {
+          case 'bg_detail': {
+            // Hot Air Balloon / UFO / Blimp in sky: Variant 0 has 1 balloon, Variant 1 has different stripes/window
+            const x = d.x, y = d.y;
+            ctx.fillStyle = variant === 0 ? '#ff595e' : '#00bbf9';
+            ctx.beginPath();
+            ctx.arc(x, y - 4, 20, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            // Center stripe
+            ctx.fillStyle = '#ffe45e';
+            ctx.fillRect(x - 18, y - 8, 36, 8);
+            ctx.strokeRect(x - 18, y - 8, 36, 8);
+            // Basket
+            this.roundRect(ctx, x - 8, y + 18, 16, 11, 3, '#8d5524', '#1b0c42', 2.5);
+            break;
+          }
+
+          case 'missing_obj': {
+            // Cute Bird / Butterfly / Drone present ONLY in variant 0
+            if (variant === 0) {
+              this.drawCuteCritter(ctx, d.x, d.y, '#ffbe0b', 'happy', false);
+            } else {
+              // Subtle empty perch/leaf so background still looks natural
+              ctx.fillStyle = 'rgba(255,255,255,0.22)';
+              ctx.beginPath();
+              ctx.ellipse(d.x, d.y + 10, 14, 5, 0, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            break;
+          }
+
+          case 'added_obj': {
+            // Gift Box / Cupcake / Gem present ONLY in variant 1
+            if (variant === 1) {
+              this.roundRect(ctx, d.x - 16, d.y - 14, 32, 28, 6, '#ff006e', '#1b0c42', 3);
+              ctx.fillStyle = '#ffe45e';
+              ctx.fillRect(d.x - 4, d.y - 14, 8, 28);
+              ctx.fillRect(d.x - 16, d.y - 4, 32, 8);
+              // Bow
+              ctx.beginPath();
+              ctx.arc(d.x - 6, d.y - 17, 6, 0, Math.PI * 2);
+              ctx.arc(d.x + 6, d.y - 17, 6, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.stroke();
+            }
+            break;
+          }
+
+          case 'color_change': {
+            // Prominent Mushroom / Lantern / Buoy with distinct color swap
+            const fillCol = variant === 0 ? d.colorA : d.colorB;
+            // Stem
+            this.roundRect(ctx, d.x - 9, d.y, 18, 20, 5, '#fff3b0', '#1b0c42', 3);
+            // Cap
+            ctx.fillStyle = fillCol;
+            ctx.beginPath();
+            ctx.arc(d.x, d.y + 2, 22, Math.PI, 0);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            // Spots
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(d.x - 8, d.y - 8, 4, 0, Math.PI * 2);
+            ctx.arc(d.x + 8, d.y - 8, 4, 0, Math.PI * 2);
+            ctx.fill();
+            break;
+          }
+
+          case 'accessory': {
+            // Character with Crown/Hat in Variant 0 vs Party Cone/Glasses in Variant 1
+            this.drawCuteCritter(ctx, d.x, d.y + 4, '#5ce1e6', 'happy', false);
+            if (variant === 0) {
+              // Golden Crown
+              ctx.fillStyle = '#ffd166';
+              ctx.beginPath();
+              ctx.moveTo(d.x - 14, d.y - 14);
+              ctx.lineTo(d.x - 16, d.y - 28);
+              ctx.lineTo(d.x - 6, d.y - 20);
+              ctx.lineTo(d.x, d.y - 31);
+              ctx.lineTo(d.x + 6, d.y - 20);
+              ctx.lineTo(d.x + 16, d.y - 28);
+              ctx.lineTo(d.x + 14, d.y - 14);
+              ctx.closePath();
+              ctx.fill();
+              ctx.stroke();
+            } else {
+              // Cool Sunglasses
+              ctx.fillStyle = '#1b0c42';
+              this.roundRect(ctx, d.x - 16, d.y - 4, 14, 9, 3, '#1b0c42', '#ffe45e', 2);
+              this.roundRect(ctx, d.x + 2, d.y - 4, 14, 9, 3, '#1b0c42', '#ffe45e', 2);
+            }
+            break;
+          }
+          case 'expression': {
+            // Cute Character: Happy Smile vs Surprised "O" Face
+            this.drawCuteCritter(ctx, d.x, d.y, '#ff9f1c', variant === 0 ? 'happy' : 'surprised', false);
+            break;
+          }
+
+          case 'shape_change': {
+            // Signpost / Balloon / Crystal: Circle in Variant 0 vs 5-Point Star in Variant 1
+            ctx.fillStyle = '#8d5524';
+            ctx.fillRect(d.x - 3, d.y + 8, 6, 20);
+            ctx.fillStyle = variant === 0 ? '#06d6a0' : '#ffbe0b';
+            if (variant === 0) {
+              ctx.beginPath();
+              ctx.arc(d.x, d.y - 4, 19, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.stroke();
+            } else {
+              this.drawStar(ctx, d.x, d.y - 4, 5, 22, 10);
+              ctx.fill();
+              ctx.stroke();
+            }
+            break;
+          }
+
+          case 'pattern': {
+            // Beach Ball / Easter Egg / Vase: Horizontal Stripes vs Polka Dots
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(d.x, d.y, 20, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(d.x, d.y, 18.5, 0, Math.PI * 2);
+            ctx.clip();
+
+            if (variant === 0) {
+              ctx.fillStyle = '#ef476f';
+              ctx.fillRect(d.x - 22, d.y - 12, 44, 7);
+              ctx.fillStyle = '#118ab2';
+              ctx.fillRect(d.x - 22, d.y + 4, 44, 7);
+            } else {
+              ctx.fillStyle = '#8338ec';
+              [[-8, -7], [8, -7], [0, 2], [-9, 10], [9, 10]].forEach(([ox, oy]) => {
+                ctx.beginPath();
+                ctx.arc(d.x + ox, d.y + oy, 4.5, 0, Math.PI * 2);
+                ctx.fill();
+              });
+            }
+            ctx.restore();
+            break;
+          }
+
+          case 'size_change': {
+            // Toy Car / Rubber Duck / Apple: Small (r=13) vs Large (r=23)
+            const rad = variant === 0 ? 13 : 23;
+            ctx.fillStyle = '#ff3b6b';
+            ctx.beginPath();
+            ctx.arc(d.x, d.y + 4, rad, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            // Leaf on top
+            ctx.fillStyle = '#52b788';
+            ctx.beginPath();
+            ctx.ellipse(d.x + 4, d.y + 4 - rad - 3, 7, 4, -0.4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            break;
+          }
+
+          case 'pos_shift': {
+            // Cute Snail / Boat / Robot shifted left vs right inside the hit zone
+            const shiftX = variant === 0 ? d.x - 14 : d.x + 14;
+            // Body
+            this.roundRect(ctx, shiftX - 16, d.y + 4, 32, 12, 6, '#ffd166', '#1b0c42', 2.5);
+            // Shell / Dome
+            ctx.fillStyle = '#8338ec';
+            ctx.beginPath();
+            ctx.arc(shiftX, d.y, 13, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            // Spiral
+            ctx.strokeStyle = '#ffe45e';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(shiftX, d.y, 6, 0, Math.PI * 1.5);
+            ctx.stroke();
+            break;
+          }
+        }
+
+        ctx.restore();
+      },
+
+      drawCuteCritter(ctx, x, y, color, mood) {
+        ctx.save();
+        ctx.strokeStyle = '#1b0c42';
+        ctx.lineWidth = 3;
+        // Ears
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(x - 12, y - 14, 7, 0, Math.PI * 2);
+        ctx.arc(x + 12, y - 14, 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        // Head
+        ctx.beginPath();
+        ctx.arc(x, y, 18, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        // Eyes
+        ctx.fillStyle = '#1b0c42';
+        ctx.beginPath();
+        ctx.arc(x - 6, y - 3, 2.8, 0, Math.PI * 2);
+        ctx.arc(x + 6, y - 3, 2.8, 0, Math.PI * 2);
+        ctx.fill();
+        // Mouth
+        if (mood === 'surprised') {
+          ctx.fillStyle = '#ff006e';
+          ctx.beginPath();
+          ctx.arc(x, y + 7, 5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.arc(x, y + 4, 6, 0.15 * Math.PI, 0.85 * Math.PI);
+          ctx.stroke();
+        }
+        ctx.restore();
+      },
+
+      drawCloud(ctx, x, y, scale) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(scale, scale);
+        ctx.fillStyle = 'rgba(255,255,255,0.92)';
+        ctx.beginPath();
+        ctx.arc(0, 0, 22, 0, Math.PI * 2);
+        ctx.arc(22, -6, 26, 0, Math.PI * 2);
+        ctx.arc(46, 0, 20, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      },
+
+      drawPalmTree(ctx, x, y, lean) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(lean);
+        ctx.fillStyle = '#9c6644';
+        ctx.strokeStyle = '#1b0c42';
+        ctx.lineWidth = 3;
+        this.roundRect(ctx, -8, -110, 16, 110, 6, '#9c6644', '#1b0c42', 3);
+        ctx.fillStyle = '#40916c';
+        for (let a = 0; a < 5; a++) {
+          ctx.save();
+          ctx.translate(0, -108);
+          ctx.rotate((a - 2) * 0.55);
+          ctx.beginPath();
+          ctx.ellipse(26, 0, 30, 9, 0.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.restore();
+      },
+
+      drawSideDecor(ctx, x, y, level, side) {
+        ctx.save();
+        ctx.strokeStyle = '#1b0c42';
+        ctx.lineWidth = 3;
+        if (level.theme === 'space') {
+          // Mini Rocket
+          this.roundRect(ctx, x - 14, y - 35, 28, 55, 14, '#ffffff', '#1b0c42', 3);
+          ctx.fillStyle = '#ff006e';
+          ctx.beginPath();
+          ctx.moveTo(x - 14, y - 18);
+          ctx.lineTo(x, y - 48);
+          ctx.lineTo(x + 14, y - 18);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        } else {
+          // Lush Stylized Tree / Coral / Candy Tree
+          this.roundRect(ctx, x - 7, y - 10, 14, 48, 5, '#7f4f24', '#1b0c42', 3);
+          ctx.fillStyle = level.theme === 'snow' ? '#ade8f4' :
+                          level.theme === 'candy' ? '#ff70a6' :
+                          level.theme === 'magicforest' ? '#9d4edd' : '#38b000';
+          ctx.beginPath();
+          ctx.arc(x, y - 28, 28, 0, Math.PI * 2);
+          ctx.arc(x - 16, y - 14, 20, 0, Math.PI * 2);
+          ctx.arc(x + 16, y - 14, 20, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.restore();
+      },
+
+      drawFoundRing(ctx, x, y, r) {
+        ctx.save();
+        // Outer golden glow
+        ctx.strokeStyle = 'rgba(255, 228, 94, 0.45)';
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.arc(x, y, r + 2, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Crisp green-gold ring
+        ctx.strokeStyle = '#38b000';
+        ctx.lineWidth = 4.5;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#ffe45e';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(x, y, r - 3, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      },
+
+      drawHintSpotlight(ctx, x, y, r) {
+        const pulse = Math.sin(Date.now() / 160) * 6;
+        ctx.save();
+        ctx.strokeStyle = '#ffe45e';
+        ctx.lineWidth = 5;
+        ctx.setLineDash([10, 6]);
+        ctx.beginPath();
+        ctx.arc(x, y, r + 8 + pulse, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = 'rgba(255, 228, 94, 0.22)';
+        ctx.beginPath();
+        ctx.arc(x, y, r + 6 + pulse, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      },
+
+      drawStar(ctx, cx, cy, spikes, outerR, innerR) {
+        let rot = Math.PI / 2 * 3;
+        let step = Math.PI / spikes;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - outerR);
+        for (let i = 0; i < spikes; i++) {
+          ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+          rot += step;
+          ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+          rot += step;
+        }
+        ctx.closePath();
+      },
+
+      roundRect(ctx, x, y, w, h, r, fill, stroke, lineW = 3) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+        if (fill) {
+          if (typeof fill === 'string') ctx.fillStyle = fill;
+          ctx.fill();
+        }
+        if (stroke) {
+          if (typeof stroke === 'string') ctx.strokeStyle = stroke;
+          ctx.lineWidth = lineW;
+          ctx.stroke();
+        }
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 5. PARTICLE & FEEDBACK FX ENGINE (Overlay Canvases fx-0 & fx-1)
+     * ============================================================================
+     */
+    const FX = {
+      particles: [], // { x, y, vx, vy, color, size, alpha, life }
+      crosses: [],   // { x, y, alpha, scale }
+      loopId: null,
+
+      spawnSuccess(lx, ly) {
+        const colors = ['#ffe45e', '#5ce1e6', '#70e000', '#ff70a6', '#ffffff'];
+        for (let i = 0; i < 24; i++) {
+          const ang = (Math.PI * 2 * i) / 24 + Math.random() * 0.3;
+          const spd = 1.5 + Math.random() * 3.8;
+          this.particles.push({
+            x: lx,
+            y: ly,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            color: colors[i % colors.length],
+            size: 3 + Math.random() * 4,
+            alpha: 1
+          });
+        }
+      },
+
+      spawnWrong(lx, ly) {
+        this.crosses.push({ x: lx, y: ly, alpha: 1, scale: 0.6 });
+      },
+
+      startLoop() {
+        if (this.loopId) cancelAnimationFrame(this.loopId);
+        const tick = () => {
+          this.render();
+          // Also redraw hint pulse smoothly if active
+          if (Game.isPlaying && !Game.isPaused && Game.activeHintId !== null) {
+            Game.renderCanvases();
+          }
+          this.loopId = requestAnimationFrame(tick);
+        };
+        this.loopId = requestAnimationFrame(tick);
+      },
+
+      render() {
+        // Update particles
+        for (let i = this.particles.length - 1; i >= 0; i--) {
+          const p = this.particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.08;
+          p.alpha -= 0.025;
+          if (p.alpha <= 0) this.particles.splice(i, 1);
+        }
+        for (let i = this.crosses.length - 1; i >= 0; i--) {
+          const c = this.crosses[i];
+          c.alpha -= 0.03;
+          c.scale = Math.min(1.25, c.scale + 0.06);
+          if (c.alpha <= 0) this.crosses.splice(i, 1);
+        }
+
+        [0, 1].forEach((idx) => {
+          const cvs = document.getElementById('fx-' + idx);
+          if (!cvs) return;
+          const ctx = cvs.getContext('2d');
+          ctx.clearRect(0, 0, cvs.width, cvs.height);
+          const sx = cvs.width / SceneRenderer.W;
+          const sy = cvs.height / SceneRenderer.H;
+
+          this.particles.forEach((p) => {
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x * sx, p.y * sy, p.size * sx, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          });
+
+          this.crosses.forEach((c) => {
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, c.alpha);
+            ctx.translate(c.x * sx, c.y * sy);
+            ctx.scale(c.scale, c.scale);
+            ctx.strokeStyle = '#ff2a5f';
+            ctx.lineWidth = 6;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(-14, -14);
+            ctx.lineTo(14, 14);
+            ctx.moveTo(14, -14);
+            ctx.lineTo(-14, 14);
+            ctx.stroke();
+            ctx.restore();
+          });
+        });
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 6. CORE GAMEPLAY CONTROLLER
+     * ============================================================================
+     */
+    const Game = {
+      currentLevelId: 1,
+      diffs: [],
+      foundSet: new Set(),
+      timeLeft: 90,
+      score: 0,
+      combo: 0,
+      maxCombo: 0,
+      hintsRemaining: 3,
+      activeHintId: null,
+      isPlaying: false,
+      isPaused: false,
+      isGameOver: false,
+      clockInterval: null,
+
+      init() {
+        // Build 10 HUD progress dots
+        const dotsWrap = document.getElementById('hud-dots');
+        dotsWrap.innerHTML = '';
+        for (let i = 0; i < 10; i++) {
+          const dot = document.createElement('div');
+          dot.id = 'dot-' + i;
+          dot.className = 'h-2.5 flex-1 rounded-full bg-indigo-900 border border-white/20 transition-all duration-300';
+          dotsWrap.appendChild(dot);
+        }
+
+        // Bind responsive touch & mouse listeners to both canvases
+        [0, 1].forEach((idx) => {
+          const wrap = document.getElementById('wrap-' + idx);
+          wrap.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            this.handleCanvasTap(idx, e);
+          });
+        });
+
+        window.addEventListener('resize', () => {
+          if (this.isPlaying) this.resizeAndRender();
+        });
+
+        FX.startLoop();
+      },
+
+      playCurrentLevel() {
+        const target = Math.min(20, Math.max(1, State.lastPlayedLevel || State.unlockedLevel || 1));
+        this.startLevel(target);
+      },
+
+      startLevel(levelId) {
+        Sound.play('tap');
+        this.currentLevelId = levelId;
+        State.lastPlayedLevel = levelId;
+        Storage.save();
+
+        const levelObj = LEVELS_DATA.find((l) => l.id === levelId) || LEVELS_DATA[0];
+        this.diffs = buildLevelDifferences(levelObj);
+        this.foundSet = new Set();
+        this.timeLeft = 90;
+        this.score = 0;
+        this.combo = 0;
+        this.maxCombo = 0;
+        this.hintsRemaining = 3 + (State.bonusHints || 0);
+        State.bonusHints = 0;
+        Storage.save();
+
+        this.activeHintId = null;
+        this.isPlaying = true;
+        this.isPaused = false;
+        this.isGameOver = false;
+
+        UI.closeAllModals();
+        UI.showScreen('screen-game');
+        this.updateHUD();
+
+        // Allow layout frame to settle before sizing canvases
+        requestAnimationFrame(() => {
+          this.resizeAndRender();
+        });
+
+        this.startClock();
+      },
+
+      startClock() {
+        clearInterval(this.clockInterval);
+        this.clockInterval = setInterval(() => {
+          if (!this.isPlaying || this.isPaused || this.isGameOver) return;
+          this.timeLeft = Math.max(0, this.timeLeft - 1);
+          this.updateHUD();
+          if (this.timeLeft <= 0) {
+            this.triggerGameOver();
+          }
+        }, 1000);
+      },
+
+      resizeAndRender() {
+        const arena = document.getElementById('puzzle-arena');
+        if (!arena) return;
+        const rect = arena.getBoundingClientRect();
+        const isRow = window.innerWidth >= 640;
+        const availW = isRow ? (rect.width - 8) / 2 : rect.width;
+        const availH = isRow ? rect.height : (rect.height - 8) / 2;
+
+        // Maintain crisp 5:4 aspect ratio (600x480) inside available box
+        const aspect = SceneRenderer.W / SceneRenderer.H;
+        let frameW = availW;
+        let frameH = frameW / aspect;
+        if (frameH > availH) {
+          frameH = availH;
+          frameW = frameH * aspect;
+        }
+
+        [0, 1].forEach((idx) => {
+          const frame = document.getElementById('frame-' + idx);
+          frame.style.width = Math.max(140, Math.floor(frameW)) + 'px';
+          frame.style.height = Math.max(112, Math.floor(frameH)) + 'px';
+
+          const cvs = document.getElementById('canvas-' + idx);
+          const fx = document.getElementById('fx-' + idx);
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const innerW = Math.max(130, Math.floor(frameW - 8));
+          const innerH = Math.max(104, Math.floor(frameH - 8));
+
+          cvs.width = innerW * dpr;
+          cvs.height = innerH * dpr;
+          fx.width = innerW * dpr;
+          fx.height = innerH * dpr;
+        });
+
+        this.renderCanvases();
+      },
+
+      renderCanvases() {
+        const levelObj = LEVELS_DATA.find((l) => l.id === this.currentLevelId) || LEVELS_DATA[0];
+        [0, 1].forEach((variant) => {
+          const cvs = document.getElementById('canvas-' + variant);
+          if (!cvs) return;
+          const ctx = cvs.getContext('2d');
+          ctx.save();
+          ctx.scale(cvs.width / SceneRenderer.W, cvs.height / SceneRenderer.H);
+          SceneRenderer.drawScene(ctx, levelObj, variant, this.diffs, this.foundSet, this.activeHintId);
+          ctx.restore();
+        });
+      },
+
+      handleCanvasTap(panelIdx, event) {
+        if (!this.isPlaying || this.isPaused || this.isGameOver) return;
+
+        const cvs = document.getElementById('canvas-' + panelIdx);
+        const rect = cvs.getBoundingClientRect();
+        const normX = (event.clientX - rect.left) / rect.width;
+        const normY = (event.clientY - rect.top) / rect.height;
+
+        const lx = normX * SceneRenderer.W;
+        const ly = normY * SceneRenderer.H;
+
+        // Check nearest unfound difference within forgiving mobile touch radius
+        let matched = null;
+        let bestDist = Infinity;
+
+        for (const d of this.diffs) {
+          if (this.foundSet.has(d.id)) continue;
+          const dist = Math.hypot(lx - d.x, ly - d.y);
+          if (dist <= d.r + 10 && dist < bestDist) {
+            bestDist = dist;
+            matched = d;
+          }
+        }
+
+        if (matched) {
+          // CORRECT HIT!
+          this.foundSet.add(matched.id);
+          if (this.activeHintId === matched.id) {
+            this.activeHintId = null;
+          }
+
+          this.combo++;
+          if (this.combo > this.maxCombo) this.maxCombo = this.combo;
+          const comboBonus = (this.combo - 1) * 25;
+          this.score += 100 + comboBonus;
+
+          Sound.play('found');
+          Haptics.vibrate(35);
+          FX.spawnSuccess(matched.x, matched.y);
+          this.renderCanvases();
+          this.updateHUD();
+
+          if (this.foundSet.size >= 10) {
+            setTimeout(() => this.triggerVictory(), 420);
+          }
+        } else {
+          // WRONG TAP! Deduct 3 seconds & 25 points, reset combo
+          this.combo = 0;
+          this.timeLeft = Math.max(0, this.timeLeft - 3);
+          this.score = Math.max(0, this.score - 25);
+
+          Sound.play('wrong');
+          Haptics.vibrate([50, 30, 50]);
+          FX.spawnWrong(lx, ly);
+
+          const frameEl = document.getElementById('frame-' + panelIdx);
+          frameEl.classList.remove('animate-shake');
+          void frameEl.offsetWidth;
+          frameEl.classList.add('animate-shake');
+
+          this.updateHUD();
+          UI.showToast('❌ Salah! -3 detik');
+
+          if (this.timeLeft <= 0) {
+            this.triggerGameOver();
+          }
+        }
+      },
+
+      useHint() {
+        if (!this.isPlaying || this.isPaused || this.isGameOver) return;
+        const unfound = this.diffs.filter((d) => !this.foundSet.has(d.id));
+        if (unfound.length === 0) return;
+
+        if (this.hintsRemaining > 0) {
+          this.hintsRemaining--;
+          this.score = Math.max(0, this.score - 30);
+          const pick = unfound[Math.floor(Math.random() * unfound.length)];
+          this.activeHintId = pick.id;
+          Sound.play('hint');
+          Haptics.vibrate(30);
+          this.renderCanvases();
+          this.updateHUD();
+          UI.showToast('💡 Perhatikan lingkaran kuning berkedip!');
+        } else {
+          // Buy hint with 50 coins if no free hints left
+          if (State.coins >= 50) {
+            State.coins -= 50;
+            Storage.save();
+            this.hintsRemaining++;
+            this.useHint();
+          } else {
+            UI.showToast('🪙 Koin kurang (50)! Tonton Iklan Reward untuk +2 Hint.');
+          }
+        }
+      },
+
+      buyExtraTime() {
+        if (!this.isPlaying || this.isPaused || this.isGameOver) return;
+        if (State.coins >= 60) {
+          State.coins -= 60;
+          this.timeLeft += 20;
+          Storage.save();
+          Sound.play('chime');
+          Haptics.vibrate(30);
+          this.updateHUD();
+          UI.showToast('⏳ +20 Detik ditambahkan (-60 🪙)');
+        } else {
+          UI.showToast('🪙 Butuh 60 koin untuk +20 detik!');
+        }
+      },
+
+      updateHUD() {
+        const levelObj = LEVELS_DATA.find((l) => l.id === this.currentLevelId) || LEVELS_DATA[0];
+        document.getElementById('hud-level-num').textContent = `LEVEL ${levelObj.id}`;
+        document.getElementById('hud-level-title').textContent = levelObj.title;
+
+        const mins = String(Math.floor(this.timeLeft / 60)).padStart(2, '0');
+        const secs = String(this.timeLeft % 60).padStart(2, '0');
+        document.getElementById('hud-timer').textContent = `${mins}:${secs}`;
+
+        const timerBox = document.getElementById('hud-timer-box');
+        if (this.timeLeft <= 15) {
+          timerBox.classList.add('animate-timer-danger', 'border-white');
+        } else {
+          timerBox.classList.remove('animate-timer-danger', 'border-white');
+        }
+
+        document.getElementById('hud-coins').textContent = State.coins;
+        document.getElementById('hud-found-count').textContent = `${this.foundSet.size}/10`;
+        document.getElementById('hud-score').textContent = this.score;
+
+        const comboBadge = document.getElementById('hud-combo-badge');
+        if (this.combo >= 2) {
+          comboBadge.classList.remove('hidden');
+          comboBadge.textContent = `COMBO x${this.combo}`;
+        } else {
+          comboBadge.classList.add('hidden');
+        }
+
+        // Update 10 dots
+        for (let i = 0; i < 10; i++) {
+          const dot = document.getElementById('dot-' + i);
+          if (!dot) continue;
+          if (i < this.foundSet.size) {
+            dot.className = 'h-2.5 flex-1 rounded-full bg-gradient-to-r from-yellow-300 to-emerald-400 shadow-[0_0_8px_#ffe45e] transition-all duration-300';
+          } else {
+            dot.className = 'h-2.5 flex-1 rounded-full bg-indigo-900 border border-white/20 transition-all duration-300';
+          }
+        }
+
+        // Hint button label
+        document.getElementById('hud-hints').textContent = this.hintsRemaining;
+        document.getElementById('hud-hint-sub').textContent = this.hintsRemaining > 0 ? 'Tersedia' : '50 🪙';
+      },
+
+      pause() {
+        if (!this.isPlaying || this.isGameOver) return;
+        this.isPaused = true;
+        Sound.play('tap');
+        document.getElementById('pause-level-info').textContent =
+          `Level ${this.currentLevelId} • Ditemukan ${this.foundSet.size}/10`;
+        UI.openModal('modal-pause');
+      },
+
+      resume() {
+        Sound.play('tap');
+        this.isPaused = false;
+        UI.closeAllModals();
+      },
+
+      restartLevel() {
+        this.startLevel(this.currentLevelId);
+      },
+
+      promptSkipLevel() {
+        this.isPaused = true;
+        Sound.play('tap');
+        UI.openModal('modal-skip');
+      },
+
+      cancelSkipLevel() {
+        Sound.play('tap');
+        this.isPaused = false;
+        UI.closeAllModals();
+      },
+
+      confirmSkipLevel() {
+        Sound.play('chime');
+        Haptics.vibrate(40);
+        const cur = this.currentLevelId;
+
+        // Tandai sebagai SKIPPED hanya jika belum pernah diselesaikan dengan bintang
+        if (!State.completed[cur]) {
+          State.skipped[cur] = true;
+        }
+        if (cur < 20 && State.unlockedLevel <= cur) {
+          State.unlockedLevel = cur + 1;
+        }
+        const nextId = cur < 20 ? cur + 1 : 20;
+        State.lastPlayedLevel = nextId;
+        Storage.save();
+
+        UI.closeAllModals();
+        UI.showToast(`⏭️ Level ${cur} dilewati! Membuka Level ${nextId}...`);
+        if (cur < 20) {
+          this.startLevel(nextId);
+        } else {
+          this.quitToMenu();
+        }
+      },
+
+      triggerVictory() {
+        if (this.isGameOver) return;
+        this.isPlaying = false;
+        Sound.play('victory');
+        Haptics.vibrate([50, 40, 100]);
+
+        // Calculate speed bonus & stars
+        const timeBonus = this.timeLeft * 10;
+        const finalScore = this.score + timeBonus;
+        const stars = this.timeLeft >= 45 ? 3 : (this.timeLeft >= 20 ? 2 : 1);
+        const coinReward = 40 + stars * 15 + this.maxCombo * 5;
+
+        // Save level completion & remove skipped flag if previously skipped
+        delete State.skipped[this.currentLevelId];
+        const prev = State.completed[this.currentLevelId];
+        State.completed[this.currentLevelId] = {
+          stars: Math.max(stars, prev ? prev.stars : 0),
+          highScore: Math.max(finalScore, prev ? prev.highScore : 0)
+        };
+        if (this.currentLevelId < 20 && State.unlockedLevel <= this.currentLevelId) {
+          State.unlockedLevel = this.currentLevelId + 1;
+        }
+        State.coins += coinReward;
+        Storage.save();
+
+        // Populate Victory Modal
+        document.getElementById('vic-score').textContent = finalScore;
+        document.getElementById('vic-time').textContent = `${this.timeLeft} detik`;
+        document.getElementById('vic-combo').textContent = `x${Math.max(1, this.maxCombo)}`;
+        document.getElementById('vic-coins').textContent = `+${coinReward} 🪙`;
+
+        const starIcons = document.getElementById('victory-stars').children;
+        for (let i = 0; i < 3; i++) {
+          starIcons[i].style.opacity = i < stars ? '1' : '0.25';
+          starIcons[i].style.filter = i < stars ? 'drop-shadow(0 0 12px #ffe45e)' : 'grayscale(1)';
+        }
+
+        const nextBtn = document.getElementById('btn-next-level');
+        if (this.currentLevelId >= 20) {
+          nextBtn.textContent = '🏆 TAMAT! KEMBALI KE MENU';
+        } else {
+          nextBtn.textContent = 'LEVEL BERIKUTNYA ▶';
+        }
+
+        UI.openModal('modal-victory');
+        AdManager.onLevelCompleted();
+      },
+
+      nextLevel() {
+        if (this.currentLevelId < 20) {
+          this.startLevel(this.currentLevelId + 1);
+        } else {
+          this.quitToMenu();
+        }
+      },
+
+      triggerGameOver() {
+        this.isPlaying = false;
+        this.isGameOver = true;
+        Sound.play('wrong');
+        Haptics.vibrate([120, 60, 120]);
+
+        document.getElementById('go-found').textContent = `${this.foundSet.size} / 10`;
+        document.getElementById('go-score').textContent = this.score;
+        UI.openModal('modal-gameover');
+      },
+
+      quitToMenu() {
+        this.isPlaying = false;
+        this.isPaused = false;
+        clearInterval(this.clockInterval);
+        UI.closeAllModals();
+        UI.showScreen('screen-menu');
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 7. SETTINGS & UI NAVIGATION CONTROLLER
+     * ============================================================================
+     */
+    const Settings = {
+      returnToPause: false,
+
+      toggle(key) {
+        State.settings[key] = !State.settings[key];
+        Storage.save();
+        this.syncUI();
+        Sound.play('tap');
+
+        if (key === 'music') {
+          State.settings.music ? Sound.startBgm() : Sound.stopBgm();
+        } else if (key === 'banner') {
+          AdManager.refreshBanners();
+        }
+      },
+
+      syncUI() {
+        ['music', 'sfx', 'vibe', 'banner'].forEach((k) => {
+          const el = document.getElementById('toggle-' + k);
+          if (!el) return;
+          if (State.settings[k]) el.classList.add('active');
+          else el.classList.remove('active');
+        });
+      },
+
+      close() {
+        Sound.play('tap');
+        document.getElementById('reset-confirm-box').classList.add('hidden');
+        if (this.returnToPause) {
+          this.returnToPause = false;
+          UI.openModal('modal-pause');
+        } else {
+          UI.closeAllModals();
+        }
+      }
+    };
+
+    const UI = {
+      toastTimer: null,
+
+      showScreen(screenId) {
+        ['screen-menu', 'screen-levels', 'screen-game'].forEach((id) => {
+          document.getElementById(id).classList.add('hidden');
+        });
+        document.getElementById(screenId).classList.remove('hidden');
+
+        this.syncCounters();
+        if (screenId === 'screen-levels') {
+          this.renderLevelGrid();
+        }
+      },
+
+      openModal(modalId, fromPause = false) {
+        if (modalId === 'modal-settings') {
+          Settings.returnToPause = fromPause;
+          Settings.syncUI();
+        }
+        const backdrop = document.getElementById('modal-backdrop');
+        backdrop.classList.remove('hidden');
+        ['modal-pause', 'modal-skip', 'modal-victory', 'modal-gameover', 'modal-ad-sim', 'modal-settings']
+          .forEach((id) => document.getElementById(id).classList.add('hidden'));
+        document.getElementById(modalId).classList.remove('hidden');
+      },
+
+      closeAllModals() {
+        document.getElementById('modal-backdrop').classList.add('hidden');
+      },
+
+      syncCounters() {
+        document.getElementById('menu-coins').textContent = State.coins;
+        document.getElementById('levels-coins').textContent = State.coins;
+        document.getElementById('menu-highest').textContent = `${State.unlockedLevel}/20`;
+
+        const completedCount = Object.keys(State.completed).length;
+        const totalStars = Object.values(State.completed).reduce((acc, v) => acc + (v.stars || 0), 0);
+        const pct = Math.max(5, Math.round((completedCount / 20) * 100));
+
+        document.getElementById('menu-progress-text').textContent = `${completedCount} / 20 Level (${totalStars}★)`;
+        document.getElementById('menu-progress-bar').style.width = `${pct}%`;
+      },
+
+      renderLevelGrid() {
+        const grid = document.getElementById('levels-grid');
+        grid.innerHTML = '';
+
+        LEVELS_DATA.forEach((lvl) => {
+          const isUnlocked = lvl.id <= State.unlockedLevel;
+          const comp = State.completed[lvl.id];
+          const isSkipped = !!State.skipped[lvl.id];
+          const isLast = State.lastPlayedLevel === lvl.id;
+
+          const card = document.createElement('button');
+          card.disabled = !isUnlocked;
+          card.className = `relative rounded-2xl p-3 text-left flex flex-col justify-between transition-transform active:scale-95 border-2 ${
+            isUnlocked
+              ? 'bg-gradient-to-b from-indigo-800/95 to-purple-950/95 border-purple-400/50 shadow-lg cursor-pointer'
+              : 'bg-slate-950/70 border-white/10 opacity-60 cursor-not-allowed'
+          }`;
+
+          // Mini theme color banner
+          const starsHtml = comp
+            ? [0, 1, 2].map((s) => `<span class="${s < comp.stars ? 'text-yellow-300' : 'text-white/20'}">★</span>`).join('')
+            : (isSkipped
+              ? `<span class="px-2 py-0.5 rounded-full bg-amber-500/25 border border-amber-400 text-amber-300 text-[9px] font-black">DILEWATI</span>`
+              : `<span class="text-white/25 text-xs">☆☆☆</span>`);
+
+          card.innerHTML = `
+            <div class="flex items-center justify-between w-full mb-1.5">
+              <span class="w-8 h-8 rounded-xl flex items-center justify-center font-display text-sm ${
+                isUnlocked ? 'bg-gradient-to-b from-yellow-300 to-amber-500 text-amber-950' : 'bg-slate-800 text-slate-400'
+              }">${lvl.id}</span>
+              ${isLast && isUnlocked ? '<span class="px-1.5 py-0.5 rounded bg-cyan-400 text-indigo-950 font-black text-[9px]">TERAKHIR</span>' : ''}
+              ${!isUnlocked ? '<span class="text-lg">🔒</span>' : ''}
+            </div>
+            <div class="font-display text-xs sm:text-sm text-white leading-tight mb-2 line-clamp-2">${lvl.title}</div>
+            <div class="flex items-center justify-between w-full text-sm">
+              <div>${starsHtml}</div>
+              ${comp ? `<span class="text-[10px] text-cyan-300 font-bold">${comp.highScore}</span>` : ''}
+            </div>
+          `;
+
+          if (isUnlocked) {
+            card.onclick = () => Game.startLevel(lvl.id);
+          }
+          grid.appendChild(card);
+        });
+      },
+
+      showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('opacity-0', '-translate-y-2');
+        el.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(this.toastTimer);
+        this.toastTimer = setTimeout(() => {
+          el.classList.add('opacity-0', '-translate-y-2');
+          el.classList.remove('opacity-100', 'translate-y-0');
+        }, 2300);
+      }
+    };
+
+    // Bootstrap Application
+    window.addEventListener('DOMContentLoaded', async () => {
+      Storage.load();
+      Settings.syncUI();
+      Game.init();
+      await AdManager.init();
+      UI.showScreen('screen-menu');
+
+      // Unlock Web Audio on first user interaction
+      const unlockAudio = () => {
+        Sound.ensureCtx();
+        if (State.settings.music) Sound.startBgm();
+        window.removeEventListener('pointerdown', unlockAudio);
+      };
+      window.addEventListener('pointerdown', unlockAudio);
+    });
+  </script>
+</body>
+</html>
