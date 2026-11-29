@@ -1,10 +1,12 @@
+
 {
   "name": "mata-jeli-android",
   "version": "1.0.0",
   "private": true,
   "description": "Aplikasi Android game Mata Jeli",
   "scripts": {
-    "android:sync": "npx cap sync android"
+    "prepare:web": "mkdir -p www && cp index.html www/index.html",
+    "android:sync": "npm run prepare:web && npx cap sync android"
   },
   "dependencies": {
     "@capacitor/android": "7.4.0",
